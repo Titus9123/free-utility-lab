@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ful-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54GQ1ZT341"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-54GQ1ZT341');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f2f2">
+  <title>FIRE & Early Retirement Calculator — 4% Rule, Coast FIRE & Years to FI</title>
+  <meta name="description" content="Free FIRE calculator using the 4% rule. Calculate your Financial Independence number, Coast FIRE target, savings rate, years to retire early, and export your projection to CSV.">
+  <link rel="canonical" href="https://freeutilitylab.com/calculators/fire-retirement/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Utility Lab">
+  <meta property="og:title" content="FIRE & Early Retirement Calculator — 4% Rule, Coast FIRE & Years to FI">
+  <meta property="og:description" content="Free FIRE calculator using the 4% rule. Calculate your Financial Independence number, Coast FIRE target, savings rate, years to retire early, and export your projection to CSV.">
+  <meta property="og:url" content="https://freeutilitylab.com/calculators/fire-retirement/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FIRE & Early Retirement Calculator — 4% Rule, Coast FIRE & Years to FI">
+  <meta name="twitter:description" content="Free FIRE calculator using the 4% rule. Calculate your Financial Independence number, Coast FIRE target, savings rate, years to retire early, and export your projection to CSV.">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "FIRE & Early Retirement Calculator", "url": "https://freeutilitylab.com/calculators/fire-retirement/", "description": "Free FIRE calculator using the 4% rule. Calculate your Financial Independence number, Coast FIRE target, savings rate, years to retire early, and export your projection to CSV.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Free Utility Lab", "url": "https://freeutilitylab.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeutilitylab.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://freeutilitylab.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "FIRE & Early Retirement Calculator", "item": "https://freeutilitylab.com/calculators/fire-retirement/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 4% rule in FIRE?", "acceptedAnswer": {"@type": "Answer", "text": "The 4% rule comes from the Trinity Study and states that withdrawing 4% of a diversified stock/bond portfolio in year one and adjusting for inflation each year historically lasted at least 30 years. Early retirees planning for 40 to 50 years often test 3.5% to 3.75% for extra safety."}}, {"@type": "Question", "name": "What is Coast FIRE?", "acceptedAnswer": {"@type": "Answer", "text": "Coast FIRE is the amount you need invested today so that compounding alone—with zero additional contributions—grows your portfolio to your full FI number by your target traditional retirement age (such as 65). Once you hit Coast FIRE, you only need to earn enough to cover current living expenses."}}, {"@type": "Question", "name": "Does this FIRE calculator account for inflation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It converts your nominal return and expected inflation into a real (inflation-adjusted) return rate using (1 + r) / (1 + i) - 1, so every number in the projection table is shown in today's purchasing power."}}, {"@type": "Question", "name": "Should I include my primary home equity in my FI number?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no. Your FI portfolio should only include income-producing or liquid investments (index funds, 401k, IRA, brokerage, rental equity generating net cash flow) because you cannot easily spend home equity without selling or borrowing."}}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6512777701792073" crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" class="brand">Free Utility Lab</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/calculators/">Calculators</a></li>
+      <li><a href="/finance-tools/">Finance</a></li>
+      <li><a href="/aistackcost/">AIStackCost</a></li>
+      <li><a href="/tools/">All tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span aria-current="page">FIRE & Early Retirement Calculator</span></nav>
+    <section class="hero" style="padding:20px 0 24px;" aria-labelledby="hero-title">
+      <span class="section-label">Personal finance & investing · free · no signup</span>
+      <h1 id="hero-title">FIRE & Early Retirement Calculator</h1>
+      <p class="hero-sub">Calculate your exact Financial Independence (FI) number, Coast FIRE target, savings rate, and years to early retirement using real inflation-adjusted returns. Export your year-by-year net worth projection to CSV.</p>
+    </section>
+
+    <div class="preset-bar" aria-label="Example FIRE scenarios">
+      <button type="button" class="preset-btn" data-preset="32,85000,110000,52000,7,2.5,4,65">Standard FIRE ($52k/yr spend)</button>
+      <button type="button" class="preset-btn" data-preset="28,40000,85000,36000,7.5,2.5,4,65">Lean FIRE ($36k/yr spend)</button>
+      <button type="button" class="preset-btn" data-preset="38,250000,220000,110000,7,2.5,3.75,65">Fat FIRE ($110k/yr spend)</button>
+      <button type="button" class="preset-btn" data-preset="30,140000,95000,55000,7,2.5,4,60">Coast FIRE Check (Age 30)</button>
+    </div>
+    <div class="calc-grid">
+      <section class="calc-panel" aria-label="FIRE inputs">
+        <h2>Income, Spending &amp; Portfolio Inputs</h2>
+        <div class="field-row">
+          <div class="field"><label for="fr-age">Current Age</label><input id="fr-age" type="number" min="18" max="80" step="1" value="32"></div>
+          <div class="field"><label for="fr-trad-age">Traditional Retirement Age</label><input id="fr-trad-age" type="number" min="45" max="85" step="1" value="65"><span class="field-hint">Used to calculate Coast FIRE</span></div>
+        </div>
+        <div class="field"><label for="fr-portfolio">Current Invested Portfolio ($)</label><input id="fr-portfolio" type="number" min="0" step="5000" value="85000"></div>
+        <div class="field-row">
+          <div class="field"><label for="fr-income">Annual After-Tax Income ($)</label><input id="fr-income" type="number" min="1000" step="1000" value="110000"></div>
+          <div class="field"><label for="fr-spend">Annual Retirement Spending ($)</label><input id="fr-spend" type="number" min="1000" step="1000" value="52000"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fr-return">Expected Annual Return (%)</label><input id="fr-return" type="number" min="0" max="18" step="0.25" value="7"></div>
+          <div class="field"><label for="fr-inf">Expected Inflation (%)</label><input id="fr-inf" type="number" min="0" max="10" step="0.1" value="2.5"></div>
+        </div>
+        <div class="field"><label for="fr-swr">Safe Withdrawal Rate (%)</label><input id="fr-swr" type="number" min="2" max="6" step="0.25" value="4"><span class="field-hint">4% = 25x annual expenses; 3.5% = 28.6x (more conservative)</span></div>
+      </section>
+      <section class="calc-panel" aria-live="polite" aria-label="FIRE results">
+        <h2>Financial Independence Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi kpi-accent"><div class="kpi-label">FI Target Number</div><div class="kpi-val" id="fr-fi-num">$0</div></div>
+          <div class="kpi kpi-accent"><div class="kpi-label">Years to FI</div><div class="kpi-val" id="fr-years">0 yrs</div></div>
+          <div class="kpi"><div class="kpi-label">Target FI Age</div><div class="kpi-val" id="fr-fi-age">0</div></div>
+          <div class="kpi"><div class="kpi-label">Savings Rate</div><div class="kpi-val" id="fr-save-rate">0%</div></div>
+          <div class="kpi"><div class="kpi-label">Annual Savings</div><div class="kpi-val" id="fr-annual-save">$0</div></div>
+          <div class="kpi"><div class="kpi-label">Coast FIRE Number Today</div><div class="kpi-val" id="fr-coast">$0</div></div>
+        </div>
+        <p id="fr-note" style="font-size:0.95rem;"></p>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="fr-copy">Copy Summary</button>
+          <button type="button" class="btn btn-ghost" id="fr-csv">Export Projection CSV</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        </div>
+        <div class="status-msg" id="fr-status" role="status"></div>
+      </section>
+    </div>
+    <section class="prose-section" aria-labelledby="fr-table-title">
+      <h2 id="fr-table-title">Year-by-Year FIRE Net Worth Projection (Today's Dollars)</h2>
+      <div class="data-table-wrap"><table class="data-table" id="fr-table"><thead><tr><th>Year</th><th>Age</th><th>Annual Contribution</th><th>Real Investment Growth</th><th>Portfolio (Real $)</th><th>% of FI Target</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <div class="ful-ad-slot" aria-label="Advertisement"></div>
+
+    <section class="prose-section">
+      <h2>How the FIRE Formula &amp; 4% Rule Work</h2>
+      <p><strong>Financial Independence, Retire Early (FIRE)</strong> is built on two simple equations derived from the Trinity Study: your <strong>FI Number</strong> equals your annual retirement spending divided by your Safe Withdrawal Rate (SWR). At the standard 4% withdrawal rate, your FI target is <strong>25× annual expenses</strong> (e.g., $52,000 / 0.04 = $1,300,000).</p>
+      <p>To keep projections realistic in today's purchasing power, this calculator computes your <strong>real return rate</strong> using the Fisher equation: <code>real_rate = (1 + nominal_return) / (1 + inflation) - 1</code>. Modeling in real dollars means your FI target stays fixed in today's dollars rather than requiring inflation guesswork 20 years out.</p>
+      <h3>Regular FIRE vs. Lean FIRE vs. Fat FIRE vs. Coast FIRE</h3>
+      <ul>
+        <li><strong>Lean FIRE:</strong> Retiring early on a frugal budget (typically $30,000–$45,000/year, requiring $750k–$1.125M at 4%).</li>
+        <li><strong>Regular FIRE:</strong> Covering an average middle-class lifestyle ($50,000–$80,000/year, requiring $1.25M–$2.0M).</li>
+        <li><strong>Fat FIRE:</strong> Early retirement with room for travel, healthcare buffers, and discretionary spending ($100,000+/year, requiring $2.5M+).</li>
+        <li><strong>Coast FIRE:</strong> Having enough invested <em>today</em> that compound growth alone will reach your full FI number by traditional retirement age (e.g., 65) even if you never invest another dollar: <code>Coast_FIRE = FI_Number / (1 + real_rate)^(trad_age - current_age)</code>.</li>
+      </ul>
+      <h3>Why Savings Rate Matters More Than Investment Return</h3>
+      <p>Increasing your savings rate attacks early retirement from both sides: it adds more capital to your portfolio each year <em>and</em> lowers the annual expenses your portfolio must permanently fund. Going from a 20% savings rate to a 50% savings rate can cut more than 15 years off your timeline.</p>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+<details><summary>What is the 4% rule in FIRE?</summary><p>The 4% rule comes from the Trinity Study and states that withdrawing 4% of a diversified stock/bond portfolio in year one and adjusting for inflation each year historically lasted at least 30 years. Early retirees planning for 40 to 50 years often test 3.5% to 3.75% for extra safety.</p></details>
+<details><summary>What is Coast FIRE?</summary><p>Coast FIRE is the amount you need invested today so that compounding alone—with zero additional contributions—grows your portfolio to your full FI number by your target traditional retirement age (such as 65). Once you hit Coast FIRE, you only need to earn enough to cover current living expenses.</p></details>
+<details><summary>Does this FIRE calculator account for inflation?</summary><p>Yes. It converts your nominal return and expected inflation into a real (inflation-adjusted) return rate using (1 + r) / (1 + i) - 1, so every number in the projection table is shown in today's purchasing power.</p></details>
+<details><summary>Should I include my primary home equity in my FI number?</summary><p>Generally no. Your FI portfolio should only include income-producing or liquid investments (index funds, 401k, IRA, brokerage, rental equity generating net cash flow) because you cannot easily spend home equity without selling or borrowing.</p></details>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="related-title">
+      <h2 id="related-title">Related Free Calculators</h2>
+      <div class="guides-list" style="margin-top:12px;">
+<a href="/calculators/compound-interest/">Compound Interest & Growth Calculator</a>
+<a href="/calculators/paycheck-tax/">US Take-Home Paycheck Calculator</a>
+<a href="/calculators/mortgage-payoff/">Mortgage Payoff & Extra Payment Calculator</a>
+<a href="/calculators/rental-cap-rate/">Rental Property Cap Rate Calculator</a>
+<a href="/calculators/">All 15 Financial & Business Calculators</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top:48px;">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand">Free Utility Lab</p>
+      <p class="footer-copy">© 2026 Free Utility Lab. Browser-only calculators with no signup. Educational estimates only; not licensed financial, tax, or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US");};
+  var lastRows=[];
+  function update(){
+    var age=Math.max(18,parseInt($("fr-age").value,10)||32);
+    var tradAge=Math.max(age+1,parseInt($("fr-trad-age").value,10)||65);
+    var port=Math.max(0,parseFloat($("fr-portfolio").value)||0);
+    var inc=Math.max(1,parseFloat($("fr-income").value)||0);
+    var spend=Math.max(1,parseFloat($("fr-spend").value)||0);
+    var nom=(parseFloat($("fr-return").value)||0)/100;
+    var inf=(parseFloat($("fr-inf").value)||0)/100;
+    var swr=Math.max(0.5,parseFloat($("fr-swr").value)||4)/100;
+    var realRate=((1+nom)/(1+inf))-1;
+    var fiNum=spend/swr;
+    var annualSave=Math.max(0,inc-spend);
+    var saveRate=(annualSave/inc)*100;
+    var yrsToTrad=Math.max(0,tradAge-age);
+    var coast=realRate>-0.99?fiNum/Math.pow(1+realRate,yrsToTrad):fiNum;
+    var bal=port, rows=[], fiYear=null;
+    if(bal>=fiNum) fiYear=0;
+    for(var y=1;y<=60;y++){
+      var growth=bal*realRate;
+      bal=bal+growth+annualSave;
+      var pct=Math.min(999,(bal/fiNum)*100);
+      rows.push({year:y,age:age+y,contrib:annualSave,growth:growth,bal:bal,pct:pct});
+      if(fiYear===null && bal>=fiNum){fiYear=y;}
+      if(fiYear!==null && y>=fiYear+3 && y>=10) break;
+    }
+    $("fr-fi-num").textContent=fmt(fiNum);
+    $("fr-years").textContent=fiYear===null?"60+ yrs":(fiYear===0?"Reached!":fiYear+" yrs");
+    $("fr-fi-age").textContent=fiYear===null?"Age "+(age+60)+"+":"Age "+(age+fiYear);
+    $("fr-save-rate").textContent=saveRate.toFixed(1)+"%";
+    $("fr-annual-save").textContent=fmt(annualSave);
+    $("fr-coast").textContent=fmt(coast);
+    var coastMsg=port>=coast?"You have already reached Coast FIRE for age "+tradAge+"!":"You need "+fmt(Math.max(0,coast-port))+" more invested today to hit Coast FIRE for age "+tradAge+".";
+    $("fr-note").textContent="Using a real return of "+(realRate*100).toFixed(2)+"%/yr ("+(1/swr).toFixed(1)+"x expenses), "+coastMsg;
+    lastRows=rows;
+    $("fr-table").querySelector("tbody").innerHTML=rows.map(function(r){
+      return "<tr><td>Year "+r.year+"</td><td>"+r.age+"</td><td>"+fmt(r.contrib)+"</td><td>"+fmt(r.growth)+"</td><td>"+fmt(r.bal)+"</td><td>"+r.pct.toFixed(1)+"%</td></tr>";
+    }).join("");
+  }
+  ["fr-age","fr-trad-age","fr-portfolio","fr-income","fr-spend","fr-return","fr-inf","fr-swr"].forEach(function(id){$(id).addEventListener("input",update);});
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+    var v=b.getAttribute("data-preset").split(",");
+    $("fr-age").value=v[0];$("fr-portfolio").value=v[1];$("fr-income").value=v[2];$("fr-spend").value=v[3];
+    $("fr-return").value=v[4];$("fr-inf").value=v[5];$("fr-swr").value=v[6];$("fr-trad-age").value=v[7];
+    update();
+  });});
+  $("fr-copy").addEventListener("click",function(){
+    var t="FIRE Projection Summary (Free Utility Lab)\nFI Target: "+$("fr-fi-num").textContent+"\nYears to FI: "+$("fr-years").textContent+" ("+$("fr-fi-age").textContent+")\nSavings Rate: "+$("fr-save-rate").textContent+"\nCoast FIRE Today: "+$("fr-coast").textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("fr-status").textContent="Summary copied to clipboard.";});
+  });
+  $("fr-csv").addEventListener("click",function(){
+    var lines=["Year,Age,Annual Contribution,Real Growth,Portfolio Real USD,Pct of FI"].concat(lastRows.map(function(r){
+      return [r.year,r.age,r.contrib.toFixed(2),r.growth.toFixed(2),r.bal.toFixed(2),r.pct.toFixed(1)].join(",");
+    }));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="fire-retirement-projection.csv";a.click();
+    $("fr-status").textContent="CSV downloaded.";
+  });
+  update();
+})();
+</script>
+<script src="/accessibility-widget.js?v=8ec7e2e" defer></script>
+<script src="/free-utility-lab-tracking.js" defer></script>
+<script src="/free-utility-lab-measurement-bridge.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+</body>
+</html>

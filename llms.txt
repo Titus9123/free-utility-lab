@@ -1,13 +1,23 @@
 # Free Utility Lab
-> Free browser-based financial, business, AI pricing, moving, budget, and household calculators with no signup, instant CSV/print export, and transparent formulas.
+> Free browser-based financial, tax, real estate, business, SaaS, AI pricing, moving, budget, and household calculators with no signup, instant CSV/print export, and transparent formulas.
 
-## High-Intent Financial & Business Calculators
-- [Financial & Business Calculators Hub](https://freeutilitylab.com/calculators/): All interactive finance, tax, freelance, and pricing calculators.
-- [Mortgage Payoff & Extra Payment Calculator](https://freeutilitylab.com/calculators/mortgage-payoff/): Calculate monthly P&I, interest saved, months shaved off, and full amortization schedule with extra monthly or lump-sum payments.
+## High-Intent Financial, Tax, Real Estate & Business Calculators (15 Tools)
+- [Financial & Business Calculators Hub](https://freeutilitylab.com/calculators/): All 15 interactive finance, tax, real estate, freelance, eCommerce, and SaaS calculators.
+- [FIRE & Early Retirement Calculator](https://freeutilitylab.com/calculators/fire-retirement/): Calculate FI target (4% rule), Coast FIRE number, savings rate, and real-dollar years to early retirement.
 - [Compound Interest & Investment Growth Calculator](https://freeutilitylab.com/calculators/compound-interest/): Model compound growth with monthly contributions, compounding frequency, Rule of 72, and inflation-adjusted real value.
-- [Freelance Hourly & Day Rate Calculator](https://freeutilitylab.com/calculators/freelance-rate/): Convert target net income, billable utilization, overhead, and tax reserve into exact hourly, daily, and project rates.
+- [Credit Card Payoff Calculator (Avalanche vs Snowball)](https://freeutilitylab.com/calculators/credit-card-payoff/): Compare Debt Avalanche vs. Debt Snowball vs. minimum payments across up to 4 cards with exact interest saved.
+- [Debt-to-Income (DTI) Ratio Calculator](https://freeutilitylab.com/calculators/debt-to-income/): Check Front-End and Back-End DTI against Conventional (28/36, 43% QM) and FHA mortgage qualification thresholds.
+- [US Take-Home Paycheck Calculator (2026)](https://freeutilitylab.com/calculators/paycheck-tax/): Estimate net pay per paycheck and per year after 2026 federal tax brackets, FICA, 401(k)/HSA, and state tax.
 - [US Self-Employment & 1099 Quarterly Tax Calculator](https://freeutilitylab.com/calculators/self-employment-tax/): Estimate 15.3% SE tax, federal income tax, effective rate, and quarterly 1040-ES payments.
+- [Salary to Hourly & Wage Converter](https://freeutilitylab.com/calculators/salary-to-hourly/): Convert annual salary to hourly wage or vice versa, adjusting for PTO, holidays, and overtime.
+- [Freelance Hourly & Day Rate Calculator](https://freeutilitylab.com/calculators/freelance-rate/): Convert target net income, billable utilization, overhead, and tax reserve into exact hourly, daily, and project rates.
+- [Mortgage Payoff & Extra Payment Calculator](https://freeutilitylab.com/calculators/mortgage-payoff/): Calculate monthly P&I, interest saved, months shaved off, and full amortization schedule with extra payments.
+- [Rental Property Cap Rate & Cash Flow Calculator](https://freeutilitylab.com/calculators/rental-cap-rate/): Underwrite rental properties with NOI, Cap Rate, Cash-on-Cash Return, DSCR, 1% rule check, and annual P&L export.
+- [Auto Loan & Monthly Car Payment Calculator](https://freeutilitylab.com/calculators/auto-loan/): Calculate monthly car payments with trade-in value, sales tax, fees, extra payments, and amortization schedule.
 - [Profit Margin, Markup & Break-Even Calculator](https://freeutilitylab.com/calculators/profit-margin/): Compute gross margin, markup percentage, net profit after fees, and break-even units/revenue.
+- [ROAS, CPA & Break-Even Ad Spend Calculator](https://freeutilitylab.com/calculators/roas-cac/): Compute Return on Ad Spend, Break-Even ROAS, max profitable CPA/CAC, and net profit after COGS and fees.
+- [SaaS LTV, Churn & LTV:CAC Calculator](https://freeutilitylab.com/calculators/saas-ltv-churn/): Calculate gross-margin LTV, LTV:CAC ratio, CAC payback months, annualized churn, NDR, and 12-month cohort retention.
+- [Free Instant Invoice Generator](https://freeutilitylab.com/calculators/invoice-generator/): Create and print clean, watermark-free PDF invoices in your browser with line items, tax, discounts, and CSV export.
 
 ## Core Utility Suites
 - [BudgetReset Pro](https://freeutilitylab.com/budgetreset/): Free monthly/biweekly budget planner, bill calendar, and debt snowball calculator.

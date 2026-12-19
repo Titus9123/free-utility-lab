@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ful-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54GQ1ZT341"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-54GQ1ZT341');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f2f2">
+  <title>SaaS LTV, Churn Rate & LTV:CAC Ratio Calculator — Payback & Cohort Retention</title>
+  <meta name="description" content="Free SaaS unit economics calculator for Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period, annualized churn, and 12-month cohort retention CSV.">
+  <link rel="canonical" href="https://freeutilitylab.com/calculators/saas-ltv-churn/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Utility Lab">
+  <meta property="og:title" content="SaaS LTV, Churn Rate & LTV:CAC Ratio Calculator — Payback & Cohort Retention">
+  <meta property="og:description" content="Free SaaS unit economics calculator for Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period, annualized churn, and 12-month cohort retention CSV.">
+  <meta property="og:url" content="https://freeutilitylab.com/calculators/saas-ltv-churn/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SaaS LTV, Churn Rate & LTV:CAC Ratio Calculator — Payback & Cohort Retention">
+  <meta name="twitter:description" content="Free SaaS unit economics calculator for Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period, annualized churn, and 12-month cohort retention CSV.">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "SaaS LTV, Churn & LTV:CAC Calculator", "url": "https://freeutilitylab.com/calculators/saas-ltv-churn/", "description": "Free SaaS unit economics calculator for Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback period, annualized churn, and 12-month cohort retention CSV.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Free Utility Lab", "url": "https://freeutilitylab.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeutilitylab.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://freeutilitylab.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "SaaS LTV, Churn & LTV:CAC Calculator", "item": "https://freeutilitylab.com/calculators/saas-ltv-churn/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good LTV:CAC ratio for SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "A 3:1 LTV:CAC ratio is the widely accepted SaaS benchmark for sustainable, capital-efficient growth. A ratio under 1:1 means you lose money on every customer, while 4:1 to 5:1 indicates strong unit economics."}}, {"@type": "Question", "name": "Why should Gross Margin be included in SaaS LTV?", "acceptedAnswer": {"@type": "Answer", "text": "Revenue is not profit. Especially for AI-powered SaaS products with LLM inference costs, ignoring hosting and API COGS can overstate LTV by 20% to 40%. Estimate your AI token COGS accurately with our AIStackCost calculator."}}, {"@type": "Question", "name": "What is a good CAC payback period?", "acceptedAnswer": {"@type": "Answer", "text": "For bootstrapped and SMB SaaS, 6 to 12 months is ideal so cash recycles quickly. Venture-backed mid-market and enterprise SaaS companies with annual upfront contracts often operate comfortably at 12 to 18 months."}}, {"@type": "Question", "name": "What is Net Dollar Retention (NDR)?", "acceptedAnswer": {"@type": "Answer", "text": "Net Dollar Retention measures how much recurring revenue a cohort generates after 12 months including upgrades/expansion minus churn and downgrades. NDR above 100% means existing customers grow even with zero new sales."}}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6512777701792073" crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" class="brand">Free Utility Lab</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/calculators/">Calculators</a></li>
+      <li><a href="/finance-tools/">Finance</a></li>
+      <li><a href="/aistackcost/">AIStackCost</a></li>
+      <li><a href="/tools/">All tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span aria-current="page">SaaS LTV, Churn & LTV:CAC Calculator</span></nav>
+    <section class="hero" style="padding:20px 0 24px;" aria-labelledby="hero-title">
+      <span class="section-label">SaaS & subscription metrics · free · no signup</span>
+      <h1 id="hero-title">SaaS LTV, Churn & LTV:CAC Calculator</h1>
+      <p class="hero-sub">Calculate gross-margin Customer Lifetime Value (LTV), LTV:CAC ratio, CAC payback months, annualized churn, and Net Dollar Retention (NDR) for any SaaS or subscription business—with a 12-month cohort table.</p>
+    </section>
+
+    <div class="preset-bar" aria-label="Example SaaS unit economics scenarios">
+      <button type="button" class="preset-btn" data-preset="99,4.5,82,450,1.0,100">SMB SaaS ($99 ARPU · 4.5% Churn)</button>
+      <button type="button" class="preset-btn" data-preset="499,1.8,85,3200,2.0,50">Mid-Market B2B ($499 ARPU)</button>
+      <button type="button" class="preset-btn" data-preset="29,7.5,78,85,0.5,500">Prosumer App ($29/mo · High Churn)</button>
+      <button type="button" class="preset-btn" data-preset="1500,0.8,88,12000,1.5,25">Enterprise SaaS ($1.5k ARPU)</button>
+    </div>
+    <div class="calc-grid">
+      <section class="calc-panel" aria-label="SaaS inputs">
+        <h2>Subscription &amp; Acquisition Inputs</h2>
+        <div class="field-row">
+          <div class="field"><label for="sl-arpu">Monthly ARPU / MRR per Customer ($)</label><input id="sl-arpu" type="number" min="1" step="10" value="99"></div>
+          <div class="field"><label for="sl-churn">Monthly Logo Churn Rate (%)</label><input id="sl-churn" type="number" min="0.1" max="50" step="0.1" value="4.5"><span class="field-hint">% of customers canceling each month</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="sl-gm">Gross Margin (%)</label><input id="sl-gm" type="number" min="10" max="100" step="1" value="82"><span class="field-hint">Typical SaaS gross margin is 75%–88%</span></div>
+          <div class="field"><label for="sl-cac">Customer Acquisition Cost / CAC ($)</label><input id="sl-cac" type="number" min="0" step="25" value="450"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="sl-exp">Monthly Expansion MRR (%)</label><input id="sl-exp" type="number" min="0" max="20" step="0.25" value="1.0"><span class="field-hint">Upgrades &amp; seat expansion from retained users</span></div>
+          <div class="field"><label for="sl-cohort">Starting Cohort Size (Customers)</label><input id="sl-cohort" type="number" min="1" step="10" value="100"></div>
+        </div>
+      </section>
+      <section class="calc-panel" aria-live="polite" aria-label="SaaS unit economics results">
+        <h2>SaaS Unit Economics Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi kpi-accent"><div class="kpi-label">Gross-Margin LTV</div><div class="kpi-val" id="sl-ltv">$0</div></div>
+          <div class="kpi kpi-accent"><div class="kpi-label">LTV : CAC Ratio</div><div class="kpi-val" id="sl-ratio">0.0×</div></div>
+          <div class="kpi"><div class="kpi-label">CAC Payback Period</div><div class="kpi-val" id="sl-payback">0.0 mos</div></div>
+          <div class="kpi"><div class="kpi-label">Avg Customer Lifetime</div><div class="kpi-val" id="sl-life">0.0 mos</div></div>
+          <div class="kpi"><div class="kpi-label">Annualized Logo Churn</div><div class="kpi-val" id="sl-ann-churn">0.0%</div></div>
+          <div class="kpi"><div class="kpi-label">Est. Annual NDR</div><div class="kpi-val" id="sl-ndr">0%</div></div>
+        </div>
+        <p id="sl-note" style="font-size:0.95rem;"></p>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="sl-copy">Copy Summary</button>
+          <button type="button" class="btn btn-ghost" id="sl-csv">Export 12-Mo Cohort CSV</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        </div>
+        <div class="status-msg" id="sl-status" role="status"></div>
+      </section>
+    </div>
+    <section class="prose-section" aria-labelledby="sl-table-title">
+      <h2 id="sl-table-title">12-Month Cohort Retention &amp; Cumulative Gross Profit</h2>
+      <div class="data-table-wrap"><table class="data-table" id="sl-table"><thead><tr><th>Month</th><th>Active Customers</th><th>Logo Retention</th><th>Monthly Cohort MRR</th><th>Cumulative Gross Profit</th><th>Net Profit After CAC</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <div class="ful-ad-slot" aria-label="Advertisement"></div>
+
+    <section class="prose-section">
+      <h2>Core SaaS Unit Economics Formulas</h2>
+      <p>Healthy SaaS companies evaluate growth efficiency using three linked metrics:</p>
+      <ul>
+        <li><strong>Gross-Margin LTV = (ARPU × Gross Margin %) / Monthly Churn Rate:</strong> Always multiply by Gross Margin (typically 75%–88%) rather than using raw revenue—hosting, AI API costs, and support reduce actual cash generated per user.</li>
+        <li><strong>LTV : CAC Ratio:</strong> The standard SaaS benchmark is <strong>3.0× or higher</strong>. Below 2.0× indicates leaky retention or expensive acquisition; above 5.0× often signals room to invest more aggressively in growth.</li>
+        <li><strong>CAC Payback Period = CAC / (ARPU × Gross Margin %):</strong> Shows how many months it takes to recover acquisition spend. Best-in-class SMB SaaS targets under 12 months (under 18 months for enterprise).</li>
+      </ul>
+      <h3>Why Monthly Churn Compounds Faster Than It Looks</h3>
+      <p>A 5% monthly logo churn does <em>not</em> mean 60% annual churn, nor does it mean you lose only 5% a year—it compounds to <code>1 − (1 − 0.05)^12 = 46.0%</code> of customers lost every 12 months. Cutting monthly churn from 5% to 2.5% literally doubles your Customer Lifetime Value.</p>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+<details><summary>What is a good LTV:CAC ratio for SaaS?</summary><p>A 3:1 LTV:CAC ratio is the widely accepted SaaS benchmark for sustainable, capital-efficient growth. A ratio under 1:1 means you lose money on every customer, while 4:1 to 5:1 indicates strong unit economics.</p></details>
+<details><summary>Why should Gross Margin be included in SaaS LTV?</summary><p>Revenue is not profit. Especially for AI-powered SaaS products with LLM inference costs, ignoring hosting and API COGS can overstate LTV by 20% to 40%. Estimate your AI token COGS accurately with our AIStackCost calculator.</p></details>
+<details><summary>What is a good CAC payback period?</summary><p>For bootstrapped and SMB SaaS, 6 to 12 months is ideal so cash recycles quickly. Venture-backed mid-market and enterprise SaaS companies with annual upfront contracts often operate comfortably at 12 to 18 months.</p></details>
+<details><summary>What is Net Dollar Retention (NDR)?</summary><p>Net Dollar Retention measures how much recurring revenue a cohort generates after 12 months including upgrades/expansion minus churn and downgrades. NDR above 100% means existing customers grow even with zero new sales.</p></details>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="related-title">
+      <h2 id="related-title">Related Free Calculators</h2>
+      <div class="guides-list" style="margin-top:12px;">
+<a href="/calculators/roas-cac/">ROAS, CPA & Break-Even Ad Spend Calculator</a>
+<a href="/calculators/profit-margin/">Profit Margin, Markup & Break-Even Calculator</a>
+<a href="/aistackcost/">AI API Token Cost Calculator (AIStackCost)</a>
+<a href="/calculators/invoice-generator/">Free Instant Invoice Generator</a>
+<a href="/calculators/">All 15 Financial & Business Calculators</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top:48px;">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand">Free Utility Lab</p>
+      <p class="footer-copy">© 2026 Free Utility Lab. Browser-only calculators with no signup. Educational estimates only; not licensed financial, tax, or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var fmt=function(n){var s=n<0?"-":"";return s+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");};
+  var lastRows=[];
+  function update(){
+    var arpu=Math.max(1,parseFloat($("sl-arpu").value)||1);
+    var churn=Math.max(0.1,parseFloat($("sl-churn").value)||0.1)/100;
+    var gm=Math.min(100,Math.max(1,parseFloat($("sl-gm").value)||80))/100;
+    var cac=Math.max(0,parseFloat($("sl-cac").value)||0);
+    var exp=Math.max(0,parseFloat($("sl-exp").value)||0)/100;
+    var cohort=Math.max(1,parseInt($("sl-cohort").value,10)||100);
+    var life=1/churn;
+    var gmPerMo=arpu*gm;
+    var ltv=gmPerMo*life;
+    var ratio=cac>0?ltv/cac:0;
+    var payback=gmPerMo>0?cac/gmPerMo:0;
+    var annChurn=(1-Math.pow(1-churn,12))*100;
+    var ndr=Math.pow(1-churn+exp,12)*100;
+    $("sl-ltv").textContent=fmt(ltv);
+    $("sl-ratio").textContent=cac>0?ratio.toFixed(1)+"×":"N/A";
+    $("sl-payback").textContent=payback.toFixed(1)+" mos";
+    $("sl-life").textContent=life.toFixed(1)+" mos";
+    $("sl-ann-churn").textContent=annChurn.toFixed(1)+"%";
+    $("sl-ndr").textContent=Math.round(ndr)+"%";
+    var verdict=ratio>=3?"Healthy SaaS unit economics (meets the 3× LTV:CAC benchmark).":(ratio>=2?"Borderline LTV:CAC — focus on reducing churn or lowering CAC to cross 3×.":"Below 2× LTV:CAC — improve retention, pricing, or acquisition efficiency before scaling spend.");
+    $("sl-note").textContent="Gross profit per user/month: "+fmt(gmPerMo)+". "+verdict;
+    var rows=[], cumGP=0, totalCAC=cohort*cac;
+    for(var m=1;m<=12;m++){
+      var ret=Math.pow(1-churn,m-1);
+      var active=cohort*ret;
+      var mrr=cohort*arpu*Math.pow(1-churn+exp,m-1);
+      cumGP+=mrr*gm;
+      rows.push({m:m,active:active,ret:ret*100,mrr:mrr,cumGP:cumGP,net:cumGP-totalCAC});
+    }
+    lastRows=rows;
+    $("sl-table").querySelector("tbody").innerHTML=rows.map(function(r){
+      return "<tr><td>Month "+r.m+"</td><td>"+r.active.toFixed(1)+"</td><td>"+r.ret.toFixed(1)+"%</td><td>"+fmt(r.mrr)+"</td><td>"+fmt(r.cumGP)+"</td><td>"+fmt(r.net)+"</td></tr>";
+    }).join("");
+  }
+  ["sl-arpu","sl-churn","sl-gm","sl-cac","sl-exp","sl-cohort"].forEach(function(id){$(id).addEventListener("input",update);});
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+    var v=b.getAttribute("data-preset").split(",");
+    ["sl-arpu","sl-churn","sl-gm","sl-cac","sl-exp","sl-cohort"].forEach(function(id,i){$(id).value=v[i];});
+    update();
+  });});
+  $("sl-copy").addEventListener("click",function(){
+    var t="SaaS Unit Economics Summary (Free Utility Lab)\nLTV: "+$("sl-ltv").textContent+" | LTV:CAC: "+$("sl-ratio").textContent+"\nCAC Payback: "+$("sl-payback").textContent+" | Avg Lifetime: "+$("sl-life").textContent+"\nAnnual Churn: "+$("sl-ann-churn").textContent+" | Est NDR: "+$("sl-ndr").textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("sl-status").textContent="Summary copied to clipboard.";});
+  });
+  $("sl-csv").addEventListener("click",function(){
+    var lines=["Month,Active Customers,Logo Retention Pct,Monthly Cohort MRR,Cumulative Gross Profit,Net Profit After CAC"].concat(lastRows.map(function(r){
+      return [r.m,r.active.toFixed(1),r.ret.toFixed(1),r.mrr.toFixed(2),r.cumGP.toFixed(2),r.net.toFixed(2)].join(",");
+    }));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="saas-cohort-ltv-model.csv";a.click();
+    $("sl-status").textContent="CSV downloaded.";
+  });
+  update();
+})();
+</script>
+<script src="/accessibility-widget.js?v=8ec7e2e" defer></script>
+<script src="/free-utility-lab-tracking.js" defer></script>
+<script src="/free-utility-lab-measurement-bridge.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+</body>
+</html>

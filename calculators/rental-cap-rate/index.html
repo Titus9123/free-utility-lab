@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ful-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54GQ1ZT341"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-54GQ1ZT341');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f2f2">
+  <title>Rental Property Cap Rate & Cash-on-Cash Return Calculator — NOI & Cash Flow</title>
+  <meta name="description" content="Free rental property calculator for Cap Rate, Cash-on-Cash Return, NOI, DSCR, and monthly cash flow. Includes vacancy, maintenance, management fees, and CSV P&L export.">
+  <link rel="canonical" href="https://freeutilitylab.com/calculators/rental-cap-rate/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Utility Lab">
+  <meta property="og:title" content="Rental Property Cap Rate & Cash-on-Cash Return Calculator — NOI & Cash Flow">
+  <meta property="og:description" content="Free rental property calculator for Cap Rate, Cash-on-Cash Return, NOI, DSCR, and monthly cash flow. Includes vacancy, maintenance, management fees, and CSV P&L export.">
+  <meta property="og:url" content="https://freeutilitylab.com/calculators/rental-cap-rate/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rental Property Cap Rate & Cash-on-Cash Return Calculator — NOI & Cash Flow">
+  <meta name="twitter:description" content="Free rental property calculator for Cap Rate, Cash-on-Cash Return, NOI, DSCR, and monthly cash flow. Includes vacancy, maintenance, management fees, and CSV P&L export.">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental Property Cap Rate & Cash Flow Calculator", "url": "https://freeutilitylab.com/calculators/rental-cap-rate/", "description": "Free rental property calculator for Cap Rate, Cash-on-Cash Return, NOI, DSCR, and monthly cash flow. Includes vacancy, maintenance, management fees, and CSV P&L export.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Free Utility Lab", "url": "https://freeutilitylab.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeutilitylab.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://freeutilitylab.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Rental Property Cap Rate & Cash Flow Calculator", "item": "https://freeutilitylab.com/calculators/rental-cap-rate/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good Cap Rate for a rental property?", "acceptedAnswer": {"@type": "Answer", "text": "In most US markets, residential rental cap rates range from 4% to 5% in high-appreciation coastal metros up to 7% to 10% in cash-flow-focused Midwest and Sunbelt markets. Higher cap rates generally indicate stronger cash flow but potentially slower appreciation or higher tenant turnover."}}, {"@type": "Question", "name": "Does Cap Rate include the mortgage payment?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cap Rate is calculated from Net Operating Income (NOI), which subtracts operating expenses (vacancy, property taxes, insurance, maintenance, CapEx, HOA, management) from gross rent—but excludes mortgage principal and interest. Mortgage debt is captured in Cash Flow, Cash-on-Cash Return, and DSCR."}}, {"@type": "Question", "name": "What is a good Cash-on-Cash Return?", "acceptedAnswer": {"@type": "Answer", "text": "Many buy-and-hold investors target 8% to 12% Cash-on-Cash Return on leveraged rentals, though investors in high-appreciation cities may accept 4% to 6% cash flow plus equity paydown and tax depreciation benefits."}}, {"@type": "Question", "name": "Why should I include CapEx and vacancy reserves?", "acceptedAnswer": {"@type": "Answer", "text": "Even if a property has a tenant today, roofs, HVAC units, appliances, and tenant turnovers are guaranteed over a 5–10 year hold. Budgeting 5% vacancy and 8%–10% combined maintenance/CapEx prevents overstating true cash flow."}}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6512777701792073" crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" class="brand">Free Utility Lab</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/calculators/">Calculators</a></li>
+      <li><a href="/finance-tools/">Finance</a></li>
+      <li><a href="/aistackcost/">AIStackCost</a></li>
+      <li><a href="/tools/">All tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span aria-current="page">Rental Property Cap Rate & Cash Flow Calculator</span></nav>
+    <section class="hero" style="padding:20px 0 24px;" aria-labelledby="hero-title">
+      <span class="section-label">Real estate investing · free · no signup</span>
+      <h1 id="hero-title">Rental Property Cap Rate & Cash Flow Calculator</h1>
+      <p class="hero-sub">Underwrite any rental property in seconds. Calculate Net Operating Income (NOI), Cap Rate, Cash-on-Cash Return, Debt Service Coverage Ratio (DSCR), and monthly cash flow with an exportable annual P&L.</p>
+    </section>
+
+    <div class="preset-bar" aria-label="Example rental property scenarios">
+      <button type="button" class="preset-btn" data-preset="320000,20,8000,5000,2650,5,3600,1500,8,8,0,7.0,30">Single-Family ($320k · $2,650/mo)</button>
+      <button type="button" class="preset-btn" data-preset="480000,25,11000,10000,4200,5,5400,2200,8,8,0,6.85,30">Duplex ($480k · $4,200/mo)</button>
+      <button type="button" class="preset-btn" data-preset="220000,20,6000,3000,2200,6,2600,1200,10,8,0,7.25,30">Midwest 1%-Rule Rental ($220k)</button>
+      <button type="button" class="preset-btn" data-preset="300000,100,6000,0,2500,5,3300,1400,8,0,0,0,30">All-Cash Purchase ($300k)</button>
+    </div>
+    <div class="calc-grid">
+      <section class="calc-panel" aria-label="Rental property inputs">
+        <h2>Purchase, Rent &amp; Operating Inputs</h2>
+        <div class="field-row">
+          <div class="field"><label for="rc-price">Purchase Price ($)</label><input id="rc-price" type="number" min="10000" step="5000" value="320000"></div>
+          <div class="field"><label for="rc-down">Down Payment (%)</label><input id="rc-down" type="number" min="0" max="100" step="1" value="20"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rc-close">Closing Costs ($)</label><input id="rc-close" type="number" min="0" step="500" value="8000"></div>
+          <div class="field"><label for="rc-rehab">Initial Rehab / Repairs ($)</label><input id="rc-rehab" type="number" min="0" step="500" value="5000"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rc-rent">Gross Monthly Rent ($)</label><input id="rc-rent" type="number" min="100" step="50" value="2650"></div>
+          <div class="field"><label for="rc-vac">Vacancy Rate (%)</label><input id="rc-vac" type="number" min="0" max="40" step="0.5" value="5"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rc-tax">Annual Property Tax ($)</label><input id="rc-tax" type="number" min="0" step="100" value="3600"></div>
+          <div class="field"><label for="rc-ins">Annual Insurance ($)</label><input id="rc-ins" type="number" min="0" step="100" value="1500"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rc-maint">Maintenance + CapEx (% of Rent)</label><input id="rc-maint" type="number" min="0" max="35" step="1" value="8"></div>
+          <div class="field"><label for="rc-mgmt">Property Mgmt Fee (% of Rent)</label><input id="rc-mgmt" type="number" min="0" max="25" step="1" value="8"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rc-hoa">Monthly HOA / Utilities ($)</label><input id="rc-hoa" type="number" min="0" step="25" value="0"></div>
+          <div class="field"><label for="rc-rate">Mortgage Rate (%) / Term (Yrs)</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="rc-rate" type="number" min="0" max="20" step="0.1" value="7.0" aria-label="Mortgage Rate"><input id="rc-term" type="number" min="5" max="40" step="1" value="30" aria-label="Mortgage Term Years"></div></div>
+        </div>
+      </section>
+      <section class="calc-panel" aria-live="polite" aria-label="Rental investment results">
+        <h2>Deal Underwriting Summary</h2>
+        <div class="kpi-grid">
+          <div class="kpi kpi-accent"><div class="kpi-label">Cap Rate</div><div class="kpi-val" id="rc-cap">0.00%</div></div>
+          <div class="kpi kpi-accent"><div class="kpi-label">Cash-on-Cash Return</div><div class="kpi-val" id="rc-coc">0.00%</div></div>
+          <div class="kpi"><div class="kpi-label">Monthly Cash Flow</div><div class="kpi-val" id="rc-cf-mo">$0</div></div>
+          <div class="kpi"><div class="kpi-label">Annual NOI</div><div class="kpi-val" id="rc-noi">$0</div></div>
+          <div class="kpi"><div class="kpi-label">Total Cash Invested</div><div class="kpi-val" id="rc-cash">$0</div></div>
+          <div class="kpi"><div class="kpi-label">DSCR (Debt Coverage)</div><div class="kpi-val" id="rc-dscr">0.00×</div></div>
+        </div>
+        <p id="rc-note" style="font-size:0.95rem;"></p>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="rc-copy">Copy Summary</button>
+          <button type="button" class="btn btn-ghost" id="rc-csv">Export Annual P&amp;L CSV</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        </div>
+        <div class="status-msg" id="rc-status" role="status"></div>
+      </section>
+    </div>
+    <section class="prose-section" aria-labelledby="rc-table-title">
+      <h2 id="rc-table-title">Monthly &amp; Annual Rental P&amp;L Breakdown</h2>
+      <div class="data-table-wrap"><table class="data-table" id="rc-table"><thead><tr><th>Line Item</th><th>Monthly ($)</th><th>Annual ($)</th><th>% of Gross Rent</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <div class="ful-ad-slot" aria-label="Advertisement"></div>
+
+    <section class="prose-section">
+      <h2>Cap Rate vs. Cash-on-Cash Return vs. DSCR</h2>
+      <p>Real estate investors use three core metrics to compare rental properties objectively:</p>
+      <ul>
+        <li><strong>Cap Rate = Annual NOI / Purchase Price:</strong> Measures the property's unleveraged yield as if you paid 100% cash. Because it ignores mortgage terms, Cap Rate is the cleanest way to compare two properties side-by-side.</li>
+        <li><strong>Cash-on-Cash Return = Annual Pre-Tax Cash Flow / Total Cash Invested:</strong> Measures the actual annual return on your out-of-pocket cash (down payment + closing costs + initial rehab).</li>
+        <li><strong>DSCR (Debt Service Coverage Ratio) = Annual NOI / Annual Mortgage P&amp;I:</strong> Commercial and DSCR lenders typically require a DSCR of <strong>1.20×–1.25× or higher</strong> so rental income comfortably covers debt payments.</li>
+      </ul>
+      <h3>The 1% Rule &amp; 50% Expense Rule</h3>
+      <p>As a fast screening heuristic, the <strong>1% rule</strong> looks for monthly rent near 1% of the purchase price (e.g., $2,200/mo on a $220,000 property). The <strong>50% rule</strong> assumes roughly half of gross rent goes to operating expenses (taxes, insurance, vacancy, maintenance, CapEx, management) before mortgage debt service.</p>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+<details><summary>What is a good Cap Rate for a rental property?</summary><p>In most US markets, residential rental cap rates range from 4% to 5% in high-appreciation coastal metros up to 7% to 10% in cash-flow-focused Midwest and Sunbelt markets. Higher cap rates generally indicate stronger cash flow but potentially slower appreciation or higher tenant turnover.</p></details>
+<details><summary>Does Cap Rate include the mortgage payment?</summary><p>No. Cap Rate is calculated from Net Operating Income (NOI), which subtracts operating expenses (vacancy, property taxes, insurance, maintenance, CapEx, HOA, management) from gross rent—but excludes mortgage principal and interest. Mortgage debt is captured in Cash Flow, Cash-on-Cash Return, and DSCR.</p></details>
+<details><summary>What is a good Cash-on-Cash Return?</summary><p>Many buy-and-hold investors target 8% to 12% Cash-on-Cash Return on leveraged rentals, though investors in high-appreciation cities may accept 4% to 6% cash flow plus equity paydown and tax depreciation benefits.</p></details>
+<details><summary>Why should I include CapEx and vacancy reserves?</summary><p>Even if a property has a tenant today, roofs, HVAC units, appliances, and tenant turnovers are guaranteed over a 5–10 year hold. Budgeting 5% vacancy and 8%–10% combined maintenance/CapEx prevents overstating true cash flow.</p></details>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="related-title">
+      <h2 id="related-title">Related Free Calculators</h2>
+      <div class="guides-list" style="margin-top:12px;">
+<a href="/calculators/mortgage-payoff/">Mortgage Payoff & Extra Payment Calculator</a>
+<a href="/calculators/debt-to-income/">Debt-to-Income (DTI) Ratio Calculator</a>
+<a href="/calculators/fire-retirement/">FIRE & Early Retirement Calculator</a>
+<a href="/calculators/compound-interest/">Compound Interest & Growth Calculator</a>
+<a href="/calculators/">All 15 Financial & Business Calculators</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top:48px;">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand">Free Utility Lab</p>
+      <p class="footer-copy">© 2026 Free Utility Lab. Browser-only calculators with no signup. Educational estimates only; not licensed financial, tax, or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var fmt=function(n){var s=n<0?"-":"";return s+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");};
+  var lastRows=[];
+  function update(){
+    var price=Math.max(1,parseFloat($("rc-price").value)||0);
+    var downPct=Math.min(100,Math.max(0,parseFloat($("rc-down").value)||0))/100;
+    var close=Math.max(0,parseFloat($("rc-close").value)||0);
+    var rehab=Math.max(0,parseFloat($("rc-rehab").value)||0);
+    var rentMo=Math.max(0,parseFloat($("rc-rent").value)||0);
+    var vacPct=Math.max(0,parseFloat($("rc-vac").value)||0)/100;
+    var taxYr=Math.max(0,parseFloat($("rc-tax").value)||0);
+    var insYr=Math.max(0,parseFloat($("rc-ins").value)||0);
+    var maintPct=Math.max(0,parseFloat($("rc-maint").value)||0)/100;
+    var mgmtPct=Math.max(0,parseFloat($("rc-mgmt").value)||0)/100;
+    var hoaMo=Math.max(0,parseFloat($("rc-hoa").value)||0);
+    var rate=Math.max(0,parseFloat($("rc-rate").value)||0);
+    var term=Math.max(1,parseFloat($("rc-term").value)||30);
+    var grossYr=rentMo*12;
+    var vacYr=grossYr*vacPct;
+    var egiYr=grossYr-vacYr;
+    var maintYr=grossYr*maintPct;
+    var mgmtYr=egiYr*mgmtPct;
+    var hoaYr=hoaMo*12;
+    var opexYr=taxYr+insYr+maintYr+mgmtYr+hoaYr;
+    var noiYr=egiYr-opexYr;
+    var downAmt=price*downPct;
+    var loanAmt=Math.max(0,price-downAmt);
+    var cashIn=downAmt+close+rehab;
+    var r=(rate/100)/12, n=Math.round(term*12);
+    var pmtMo=loanAmt<=0?0:(r===0?loanAmt/n:loanAmt*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1));
+    var debtYr=pmtMo*12;
+    var cfYr=noiYr-debtYr;
+    var capRate=(noiYr/price)*100;
+    var coc=cashIn>0?(cfYr/cashIn)*100:0;
+    var dscr=debtYr>0?noiYr/debtYr:99;
+    var onePct=(rentMo/price)*100;
+    $("rc-cap").textContent=capRate.toFixed(2)+"%";
+    $("rc-coc").textContent=coc.toFixed(2)+"%";
+    $("rc-cf-mo").textContent=fmt(cfYr/12)+"/mo";
+    $("rc-noi").textContent=fmt(noiYr);
+    $("rc-cash").textContent=fmt(cashIn);
+    $("rc-dscr").textContent=debtYr>0?dscr.toFixed(2)+"×":"No Debt";
+    $("rc-note").textContent="Rent-to-price ratio: "+onePct.toFixed(2)+"% (1% rule benchmark). Monthly mortgage P&I: "+fmt(pmtMo)+" on a "+fmt(loanAmt)+" loan; annual pre-tax cash flow: "+fmt(cfYr)+".";
+    var items=[
+      ["Gross Scheduled Rent",grossYr],
+      ["Less: Vacancy Allowance",-vacYr],
+      ["Effective Gross Income",egiYr],
+      ["Property Taxes",-taxYr],
+      ["Insurance",-insYr],
+      ["Maintenance & CapEx",-maintYr],
+      ["Property Management",-mgmtYr],
+      ["HOA / Owner Utilities",-hoaYr],
+      ["Net Operating Income (NOI)",noiYr],
+      ["Mortgage Debt Service (P&I)",-debtYr],
+      ["Net Pre-Tax Cash Flow",cfYr]
+    ];
+    lastRows=items.map(function(x){
+      var yr=x[1], pct=grossYr>0?(Math.abs(yr)/grossYr)*100:0;
+      return {name:x[0],mo:yr/12,yr:yr,pct:pct};
+    });
+    $("rc-table").querySelector("tbody").innerHTML=lastRows.map(function(r,idx){
+      var bold=(idx===2||idx===8||idx===10)?" style=\"font-weight:800\"":"";
+      return "<tr"+bold+"><td>"+r.name+"</td><td>"+fmt(r.mo)+"</td><td>"+fmt(r.yr)+"</td><td>"+r.pct.toFixed(1)+"%</td></tr>";
+    }).join("");
+  }
+  ["rc-price","rc-down","rc-close","rc-rehab","rc-rent","rc-vac","rc-tax","rc-ins","rc-maint","rc-mgmt","rc-hoa","rc-rate","rc-term"].forEach(function(id){$(id).addEventListener("input",update);});
+  document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+    var v=b.getAttribute("data-preset").split(",");
+    var ids=["rc-price","rc-down","rc-close","rc-rehab","rc-rent","rc-vac","rc-tax","rc-ins","rc-maint","rc-mgmt","rc-hoa","rc-rate","rc-term"];
+    ids.forEach(function(id,i){$(id).value=v[i];});
+    update();
+  });});
+  $("rc-copy").addEventListener("click",function(){
+    var t="Rental Property Summary (Free Utility Lab)\nCap Rate: "+$("rc-cap").textContent+" | Cash-on-Cash: "+$("rc-coc").textContent+"\nMonthly Cash Flow: "+$("rc-cf-mo").textContent+" | Annual NOI: "+$("rc-noi").textContent+"\nTotal Cash Invested: "+$("rc-cash").textContent+" | DSCR: "+$("rc-dscr").textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("rc-status").textContent="Summary copied to clipboard.";});
+  });
+  $("rc-csv").addEventListener("click",function(){
+    var lines=["Line Item,Monthly USD,Annual USD,Pct of Gross Rent"].concat(lastRows.map(function(r){
+      return ['"'+r.name+'"',r.mo.toFixed(2),r.yr.toFixed(2),r.pct.toFixed(1)].join(",");
+    }));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="rental-property-pnl.csv";a.click();
+    $("rc-status").textContent="CSV downloaded.";
+  });
+  update();
+})();
+</script>
+<script src="/accessibility-widget.js?v=8ec7e2e" defer></script>
+<script src="/free-utility-lab-tracking.js" defer></script>
+<script src="/free-utility-lab-measurement-bridge.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+</body>
+</html>
