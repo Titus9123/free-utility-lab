@@ -1,0 +1,23 @@
+# Free Utility Lab
+> Free browser-based financial, business, AI pricing, moving, budget, and household calculators with no signup, instant CSV/print export, and transparent formulas.
+
+## High-Intent Financial & Business Calculators
+- [Financial & Business Calculators Hub](https://freeutilitylab.com/calculators/): All interactive finance, tax, freelance, and pricing calculators.
+- [Mortgage Payoff & Extra Payment Calculator](https://freeutilitylab.com/calculators/mortgage-payoff/): Calculate monthly P&I, interest saved, months shaved off, and full amortization schedule with extra monthly or lump-sum payments.
+- [Compound Interest & Investment Growth Calculator](https://freeutilitylab.com/calculators/compound-interest/): Model compound growth with monthly contributions, compounding frequency, Rule of 72, and inflation-adjusted real value.
+- [Freelance Hourly & Day Rate Calculator](https://freeutilitylab.com/calculators/freelance-rate/): Convert target net income, billable utilization, overhead, and tax reserve into exact hourly, daily, and project rates.
+- [US Self-Employment & 1099 Quarterly Tax Calculator](https://freeutilitylab.com/calculators/self-employment-tax/): Estimate 15.3% SE tax, federal income tax, effective rate, and quarterly 1040-ES payments.
+- [Profit Margin, Markup & Break-Even Calculator](https://freeutilitylab.com/calculators/profit-margin/): Compute gross margin, markup percentage, net profit after fees, and break-even units/revenue.
+
+## Core Utility Suites
+- [BudgetReset Pro](https://freeutilitylab.com/budgetreset/): Free monthly/biweekly budget planner, bill calendar, and debt snowball calculator.
+- [AIStackCost](https://freeutilitylab.com/aistackcost/): AI API token pricing calculator comparing GPT, Claude, Gemini, Grok, and DeepSeek.
+- [MoveBudget](https://freeutilitylab.com/movebudget/): Apartment moving cost calculator, security deposit planner, and DIY vs movers comparison.
+- [MealPlanSheet](https://freeutilitylab.com/mealplansheet/): Free weekly meal planner and categorized printable grocery list generator.
+- [HabitGrid](https://freeutilitylab.com/habitgrid/): Printable habit tracker and streak calendar.
+
+## Trust & Policies
+- [About & Methodology](https://freeutilitylab.com/about/)
+- [Contact](https://freeutilitylab.com/contact/)
+- [Privacy Policy](https://freeutilitylab.com/privacy-policy.html)
+- [Terms of Use](https://freeutilitylab.com/terms/)
