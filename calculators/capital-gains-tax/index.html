@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ful-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54GQ1ZT341"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-54GQ1ZT341');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f2f2">
+  <title>Capital Gains Tax Calculator — Estimate Federal Tax on a Sale</title>
+  <meta name="description" content="Free capital gains tax calculator. Estimate US federal tax on short-term or long-term gains using 2025 brackets, plus the 3.8% NIIT and an optional state rate.">
+  <link rel="canonical" href="https://freeutilitylab.com/calculators/capital-gains-tax/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Utility Lab">
+  <meta property="og:title" content="Capital Gains Tax Calculator — Estimate Federal Tax on a Sale">
+  <meta property="og:description" content="Free capital gains tax calculator. Estimate US federal tax on short-term or long-term gains using 2025 brackets, plus the 3.8% NIIT and an optional state rate.">
+  <meta property="og:url" content="https://freeutilitylab.com/calculators/capital-gains-tax/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Capital Gains Tax Calculator — Estimate Federal Tax on a Sale">
+  <meta name="twitter:description" content="Free capital gains tax calculator. Estimate US federal tax on short-term or long-term gains using 2025 brackets, plus the 3.8% NIIT and an optional state rate.">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Capital Gains Tax Calculator", "url": "https://freeutilitylab.com/calculators/capital-gains-tax/", "description": "Free capital gains tax calculator. Estimate US federal tax on short-term or long-term gains using 2025 brackets, plus the 3.8% NIIT and an optional state rate.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeutilitylab.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://freeutilitylab.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Capital Gains Tax Calculator", "item": "https://freeutilitylab.com/calculators/capital-gains-tax/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What rates does this use?", "acceptedAnswer": {"@type": "Answer", "text": "Long-term federal rates use the 2025 IRS thresholds: 0%, 15% and 20%. Short-term gains are estimated with 2025 ordinary federal brackets. It is an educational estimate, not a tax return."}}, {"@type": "Question", "name": "What is the 3.8% NIIT?", "acceptedAnswer": {"@type": "Answer", "text": "The net investment income tax can apply when modified adjusted gross income is above $200,000 single or head of household, or $250,000 married filing jointly. This calculator uses taxable income plus the gain as a simple proxy."}}, {"@type": "Question", "name": "Are losses included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Enter a net gain after capital losses. Wash-sale rules, collectibles rates and qualified small business stock are not modeled."}}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6512777701792073" crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" class="brand">Free Utility Lab</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/calculators/">Calculators</a></li>
+      <li><a href="/finance-tools/">Finance</a></li>
+      <li><a href="/aistackcost/">AIStackCost</a></li>
+      <li><a href="/tools/">All tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span aria-current="page">Capital Gains Tax Calculator</span></nav>
+    <section class="hero" style="padding:20px 0 24px;" aria-labelledby="hero-title">
+      <span class="section-label">Tax · free · no signup</span>
+      <h1 id="hero-title">Capital Gains Tax Calculator</h1>
+      <p class="hero-sub">Estimate federal tax on an investment sale. Choose short-term or long-term, enter taxable income and the gain, and include the 3.8% net investment income tax and a state rate if you want.</p>
+    </section>
+    <div class="preset-bar" aria-label="Example scenarios">
+      <button type="button" class="preset-btn" data-preset="single|70000|40000|long|5">Long-term $40k gain, single</button><button type="button" class="preset-btn" data-preset="single|90000|20000|short|5">Short-term gain</button><button type="button" class="preset-btn" data-preset="mfj|180000|120000|long|0">Married, larger gain</button>
+    </div>
+    <div class="calc-grid">
+      <section class="calc-panel" aria-label="Calculator inputs">
+        <h2>Gain, Income &amp; Filing Status</h2>
+        
+<div class="field"><label for="status">Filing Status</label>
+  <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select>
+</div>
+<div class="field-row">
+  <div class="field"><label for="income">Taxable Income Before the Gain ($)</label><input id="income" type="number" min="0" step="1000" value="70000"></div>
+  <div class="field"><label for="gain">Capital Gain ($)</label><input id="gain" type="number" min="0" step="500" value="40000"></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="hold">Holding Period</label>
+    <select id="hold"><option value="long">Long-term (more than 1 year)</option><option value="short">Short-term (1 year or less)</option></select>
+  </div>
+  <div class="field"><label for="state">State Tax Rate on the Gain (%)</label><input id="state" type="number" min="0" max="15" step="0.1" value="5"></div>
+</div>
+
+      </section>
+      <section class="calc-panel" aria-live="polite" aria-label="Calculator results">
+        <h2>Estimated Tax</h2>
+        <div class="kpi-grid">
+          
+<div class="kpi kpi-accent"><div class="kpi-label">Estimated Total Tax</div><div class="kpi-val" id="total">$0</div></div>
+<div class="kpi kpi-accent"><div class="kpi-label">Effective Rate on Gain</div><div class="kpi-val" id="eff">0%</div></div>
+<div class="kpi"><div class="kpi-label">Federal Tax on Gain</div><div class="kpi-val" id="fed">$0</div></div>
+<div class="kpi"><div class="kpi-label">Net Investment Income Tax</div><div class="kpi-val" id="niit">$0</div></div>
+<div class="kpi"><div class="kpi-label">State Tax</div><div class="kpi-val" id="st">$0</div></div>
+<div class="kpi"><div class="kpi-label">Gain After Tax</div><div class="kpi-val" id="after">$0</div></div>
+
+        </div>
+        <p id="note" style="font-size:0.95rem;"></p>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="copy">Copy Summary</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        </div>
+        <div class="status-msg" id="status" role="status"></div>
+      </section>
+    </div>
+    
+    <section class="prose-section">
+      
+<h2>Short-Term vs Long-Term Gains</h2>
+<p>Assets held more than one year are generally taxed at long-term rates of 0%, 15% or 20%, depending on taxable income and filing status. Assets held one year or less are taxed as ordinary income, which can be higher.</p>
+<p>The gain stacks on top of other taxable income. Part of a long-term gain can fall in the 0% band and the rest in the 15% band. This calculator splits the gain across those bands instead of applying one rate to the whole amount.</p>
+<p>For paycheck withholding rather than investment sales, use the <a href="/calculators/paycheck-tax/">paycheck tax calculator</a>.</p>
+
+    </section>
+    <div class="ful-ad-slot" aria-label="Advertisement"></div>
+    <section class="prose-section" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions</h2><div class="faq-list"><details><summary>What rates does this use?</summary><p>Long-term federal rates use the 2025 IRS thresholds: 0%, 15% and 20%. Short-term gains are estimated with 2025 ordinary federal brackets. It is an educational estimate, not a tax return.</p></details><details><summary>What is the 3.8% NIIT?</summary><p>The net investment income tax can apply when modified adjusted gross income is above $200,000 single or head of household, or $250,000 married filing jointly. This calculator uses taxable income plus the gain as a simple proxy.</p></details><details><summary>Are losses included?</summary><p>No. Enter a net gain after capital losses. Wash-sale rules, collectibles rates and qualified small business stock are not modeled.</p></details></div></section>
+    <section class="prose-section" aria-labelledby="related-title"><h2 id="related-title">Related Free Calculators</h2><div class="guides-list" style="margin-top:12px;"><a href="/calculators/paycheck-tax/">Paycheck tax calculator</a>
+<a href="/calculators/compound-interest/">Compound interest calculator</a>
+<a href="/calculators/self-employment-tax/">Self-employment tax calculator</a>
+<a href="/calculators/fire-retirement/">FIRE retirement calculator</a>
+<a href="/calculators/">All financial calculators</a></div></section>
+  </div>
+</main>
+
+</main>
+
+<footer class="site-footer" style="margin-top:48px;">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand">Free Utility Lab</p>
+      <p class="footer-copy">© 2026 Free Utility Lab. Browser-only calculators with no signup. Educational estimates only; not licensed financial, tax, or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+  var fmt=function(n){var s=n<0?"-":"";return s+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");};
+  var fmt2=function(n){var s=n<0?"-":"";return s+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  function pmt(P, annual, years){
+    var n=Math.max(1, Math.round(years*12)), r=(annual/100)/12;
+    if(P<=0) return 0;
+    if(r===0) return P/n;
+    return P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  }
+  function loanFromPmt(pay, annual, years){
+    var n=Math.max(1, Math.round(years*12)), r=(annual/100)/12;
+    if(pay<=0) return 0;
+    if(r===0) return pay*n;
+    return pay*(1-Math.pow(1+r,-n))/r;
+  }
+  function bind(ids, presets, update, summary){
+    ids.forEach(function(id){ var el=$(id); if(!el) return; el.addEventListener("input", update); el.addEventListener("change", update); });
+    document.querySelectorAll("[data-preset]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v=b.getAttribute("data-preset").split("|");
+        presets.forEach(function(id,i){ if($(id) && v[i]!==undefined) $(id).value=v[i]; });
+        update();
+      });
+    });
+    $("copy").addEventListener("click", function(){
+      var t=summary();
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $("status").textContent="Summary copied to clipboard."; });
+    });
+    update();
+  }
+
+  var LTCG={
+    single:{z:48350, f:533400},
+    mfj:{z:96700, f:600050},
+    hoh:{z:64750, f:566700}
+  };
+  var ORD={
+    single:[[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]],
+    mfj:[[23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[Infinity,0.37]],
+    hoh:[[17000,0.10],[64850,0.12],[103350,0.22],[197300,0.24],[250500,0.32],[626350,0.35],[Infinity,0.37]]
+  };
+  var NIIT={single:200000, mfj:250000, hoh:200000};
+  function ordinaryTax(income, status){
+    var tax=0, prev=0, left=Math.max(0,income);
+    var br=ORD[status];
+    for(var i=0;i<br.length && left>0;i++){
+      var width=br[i][0]-prev;
+      var slice=Math.min(left, width);
+      tax+=slice*br[i][1];
+      left-=slice; prev=br[i][0];
+    }
+    return tax;
+  }
+  function ltcgTax(income, gain, status){
+    var b=LTCG[status], start=Math.max(0,income), end=start+Math.max(0,gain), tax=0;
+    function band(a,c,rate){ var lo=Math.max(start,a), hi=Math.min(end,c); if(hi>lo) tax+=(hi-lo)*rate; }
+    band(0, b.z, 0);
+    band(b.z, b.f, 0.15);
+    band(b.f, Infinity, 0.20);
+    return tax;
+  }
+  function update(){
+    var status=$("status").value, income=Math.max(0,num("income")), gain=Math.max(0,num("gain"));
+    var hold=$("hold").value, state=Math.max(0,num("state"))/100;
+    var fed = hold==="long" ? ltcgTax(income, gain, status) : Math.max(0, ordinaryTax(income+gain, status)-ordinaryTax(income, status));
+    var magi=income+gain;
+    var niitBase=Math.max(0, Math.min(gain, magi-NIIT[status]));
+    var niit=niitBase*0.038;
+    var st=gain*state;
+    var total=fed+niit+st;
+    $("fed").textContent=fmt(fed);
+    $("niit").textContent=fmt(niit);
+    $("st").textContent=fmt(st);
+    $("total").textContent=fmt(total);
+    $("after").textContent=fmt(gain-total);
+    $("eff").textContent=(gain>0?(total/gain*100):0).toFixed(1)+"%";
+    $("note").textContent=gain>0 ? "Estimated tax on a "+fmt(gain)+" "+(hold==="long"?"long-term":"short-term")+" gain is "+fmt(total)+", leaving about "+fmt(gain-total)+". Uses 2025 federal brackets." : "Enter a capital gain to estimate the tax.";
+  }
+  bind(["status","income","gain","hold","state"], ["status","income","gain","hold","state"], update, function(){
+    return "Capital Gains Tax Estimate (Free Utility Lab)\nFederal: "+$("fed").textContent+"\nNIIT: "+$("niit").textContent+"\nState: "+$("st").textContent+"\nTotal: "+$("total").textContent+"\nEffective rate: "+$("eff").textContent;
+  });
+})();
+
+</script>
+<script src="/accessibility-widget.js?v=8ec7e2e" defer></script>
+<script src="/free-utility-lab-tracking.js" defer></script>
+<script src="/free-utility-lab-measurement-bridge.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+<script src="/share-result.js" defer></script>
+</body>
+</html>

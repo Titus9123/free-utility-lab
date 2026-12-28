@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ful-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54GQ1ZT341"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-54GQ1ZT341');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f2f2">
+  <title>Refinance Break-Even Calculator — Months to Recover Closing Costs</title>
+  <meta name="description" content="Free refinance break-even calculator. Compare your current mortgage payment with a new rate, include closing costs, and see how many months until refinancing pays off.">
+  <link rel="canonical" href="https://freeutilitylab.com/calculators/refinance-break-even/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Utility Lab">
+  <meta property="og:title" content="Refinance Break-Even Calculator — Months to Recover Closing Costs">
+  <meta property="og:description" content="Free refinance break-even calculator. Compare your current mortgage payment with a new rate, include closing costs, and see how many months until refinancing pays off.">
+  <meta property="og:url" content="https://freeutilitylab.com/calculators/refinance-break-even/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Refinance Break-Even Calculator — Months to Recover Closing Costs">
+  <meta name="twitter:description" content="Free refinance break-even calculator. Compare your current mortgage payment with a new rate, include closing costs, and see how many months until refinancing pays off.">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Refinance Break-Even Calculator", "url": "https://freeutilitylab.com/calculators/refinance-break-even/", "description": "Free refinance break-even calculator. Compare your current mortgage payment with a new rate, include closing costs, and see how many months until refinancing pays off.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeutilitylab.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://freeutilitylab.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Refinance Break-Even Calculator", "item": "https://freeutilitylab.com/calculators/refinance-break-even/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the refinance break-even calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Break-even months equal closing costs divided by the monthly principal-and-interest savings. If the new payment is not lower, there is no payment break-even."}}, {"@type": "Question", "name": "Does a longer new term change the result?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Resetting to a new 30-year term can lower the payment even if the rate barely drops, but it can increase total interest. Compare both the monthly savings and the interest totals."}}, {"@type": "Question", "name": "Are taxes and insurance included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Property tax and homeowners insurance usually stay the same after a refinance, so the comparison uses principal and interest only."}}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6512777701792073" crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" class="brand">Free Utility Lab</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/calculators/">Calculators</a></li>
+      <li><a href="/finance-tools/">Finance</a></li>
+      <li><a href="/aistackcost/">AIStackCost</a></li>
+      <li><a href="/tools/">All tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span aria-current="page">Refinance Break-Even Calculator</span></nav>
+    <section class="hero" style="padding:20px 0 24px;" aria-labelledby="hero-title">
+      <span class="section-label">Mortgage · free · no signup</span>
+      <h1 id="hero-title">Refinance Break-Even Calculator</h1>
+      <p class="hero-sub">See whether a lower mortgage rate is worth the closing costs. Enter your balance, current rate, new rate and fees to get the monthly savings and the break-even month.</p>
+    </section>
+    <div class="preset-bar" aria-label="Example scenarios">
+      <button type="button" class="preset-btn" data-preset="400000|6.75|26|30|5.75|30|6000">Drop 1 point, $6k costs</button><button type="button" class="preset-btn" data-preset="320000|6.5|28|30|6.0|30|4500">Drop 0.5 point</button><button type="button" class="preset-btn" data-preset="280000|6.25|24|30|5.25|15|5000">Refi to 15-year</button>
+    </div>
+    <div class="calc-grid">
+      <section class="calc-panel" aria-label="Calculator inputs">
+        <h2>Current Loan &amp; New Loan</h2>
+        
+<div class="field"><label for="bal">Current Loan Balance ($)</label><input id="bal" type="number" min="0" step="1000" value="400000"></div>
+<div class="field-row">
+  <div class="field"><label for="cur-rate">Current Interest Rate (%)</label><input id="cur-rate" type="number" min="0" max="20" step="0.05" value="6.75"></div>
+  <div class="field"><label for="rem-years">Years Remaining</label><input id="rem-years" type="number" min="1" max="40" step="1" value="26"></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="new-rate">New Interest Rate (%)</label><input id="new-rate" type="number" min="0" max="20" step="0.05" value="5.75"></div>
+  <div class="field"><label for="new-years">New Loan Term (Years)</label><input id="new-years" type="number" min="1" max="40" step="1" value="30"></div>
+</div>
+<div class="field"><label for="costs">Closing Costs &amp; Fees ($)</label><input id="costs" type="number" min="0" step="100" value="6000"><span class="field-hint">Lender fees, appraisal, title. Include points if you pay them in cash.</span></div>
+
+      </section>
+      <section class="calc-panel" aria-live="polite" aria-label="Calculator results">
+        <h2>Break-Even Result</h2>
+        <div class="kpi-grid">
+          
+<div class="kpi kpi-accent"><div class="kpi-label">Break-Even</div><div class="kpi-val" id="be">—</div></div>
+<div class="kpi kpi-accent"><div class="kpi-label">Monthly Savings</div><div class="kpi-val" id="save">$0</div></div>
+<div class="kpi"><div class="kpi-label">Current P&amp;I</div><div class="kpi-val" id="cur-pmt">$0</div></div>
+<div class="kpi"><div class="kpi-label">New P&amp;I</div><div class="kpi-val" id="new-pmt">$0</div></div>
+<div class="kpi"><div class="kpi-label">Interest Left, Current Loan</div><div class="kpi-val" id="cur-int">$0</div></div>
+<div class="kpi"><div class="kpi-label">Interest, New Loan</div><div class="kpi-val" id="new-int">$0</div></div>
+
+        </div>
+        <p id="note" style="font-size:0.95rem;"></p>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="copy">Copy Summary</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        </div>
+        <div class="status-msg" id="status" role="status"></div>
+      </section>
+    </div>
+    
+    <section class="prose-section">
+      
+<h2>When Refinancing Pays Off</h2>
+<p>A refinance is worth it only if you keep the loan past the break-even month. Divide cash closing costs by the monthly payment reduction. If costs are $6,000 and you save $220 a month, break-even is about 27 months.</p>
+<p>Watch the term. A new 30-year loan on a balance that already has 26 years left can shrink the payment while adding interest over the longer schedule. This calculator shows remaining interest on the current loan and total interest on the new loan so you can see that tradeoff.</p>
+<p>Compare the payment itself with the <a href="/calculators/mortgage-payoff/">mortgage payoff calculator</a> if you are deciding between refinancing and paying extra principal.</p>
+
+    </section>
+    <div class="ful-ad-slot" aria-label="Advertisement"></div>
+    <section class="prose-section" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions</h2><div class="faq-list"><details><summary>How is the refinance break-even calculated?</summary><p>Break-even months equal closing costs divided by the monthly principal-and-interest savings. If the new payment is not lower, there is no payment break-even.</p></details><details><summary>Does a longer new term change the result?</summary><p>Yes. Resetting to a new 30-year term can lower the payment even if the rate barely drops, but it can increase total interest. Compare both the monthly savings and the interest totals.</p></details><details><summary>Are taxes and insurance included?</summary><p>No. Property tax and homeowners insurance usually stay the same after a refinance, so the comparison uses principal and interest only.</p></details></div></section>
+    <section class="prose-section" aria-labelledby="related-title"><h2 id="related-title">Related Free Calculators</h2><div class="guides-list" style="margin-top:12px;"><a href="/calculators/mortgage-payoff/">Mortgage payoff calculator</a>
+<a href="/calculators/home-affordability/">Home affordability calculator</a>
+<a href="/calculators/debt-to-income/">Debt-to-income calculator</a>
+<a href="/calculators/rent-vs-buy/">Rent vs buy calculator</a>
+<a href="/calculators/">All financial calculators</a></div></section>
+  </div>
+</main>
+
+</main>
+
+<footer class="site-footer" style="margin-top:48px;">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand">Free Utility Lab</p>
+      <p class="footer-copy">© 2026 Free Utility Lab. Browser-only calculators with no signup. Educational estimates only; not licensed financial, tax, or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+  var fmt=function(n){var s=n<0?"-":"";return s+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");};
+  var fmt2=function(n){var s=n<0?"-":"";return s+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  function pmt(P, annual, years){
+    var n=Math.max(1, Math.round(years*12)), r=(annual/100)/12;
+    if(P<=0) return 0;
+    if(r===0) return P/n;
+    return P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  }
+  function loanFromPmt(pay, annual, years){
+    var n=Math.max(1, Math.round(years*12)), r=(annual/100)/12;
+    if(pay<=0) return 0;
+    if(r===0) return pay*n;
+    return pay*(1-Math.pow(1+r,-n))/r;
+  }
+  function bind(ids, presets, update, summary){
+    ids.forEach(function(id){ var el=$(id); if(!el) return; el.addEventListener("input", update); el.addEventListener("change", update); });
+    document.querySelectorAll("[data-preset]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v=b.getAttribute("data-preset").split("|");
+        presets.forEach(function(id,i){ if($(id) && v[i]!==undefined) $(id).value=v[i]; });
+        update();
+      });
+    });
+    $("copy").addEventListener("click", function(){
+      var t=summary();
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $("status").textContent="Summary copied to clipboard."; });
+    });
+    update();
+  }
+
+  function update(){
+    var bal=Math.max(0,num("bal")), cr=Math.max(0,num("cur-rate")), ry=Math.max(1,num("rem-years"));
+    var nr=Math.max(0,num("new-rate")), ny=Math.max(1,num("new-years")), costs=Math.max(0,num("costs"));
+    var cp=pmt(bal,cr,ry), np=pmt(bal,nr,ny);
+    var save=cp-np;
+    var curInt=cp*Math.round(ry*12)-bal, newInt=np*Math.round(ny*12)-bal;
+    $("cur-pmt").textContent=fmt2(cp);
+    $("new-pmt").textContent=fmt2(np);
+    $("save").textContent=fmt2(save);
+    $("cur-int").textContent=fmt(Math.max(0,curInt));
+    $("new-int").textContent=fmt(Math.max(0,newInt));
+    if(save>0.5){
+      var m=costs/save, y=Math.floor(m/12), mo=Math.round(m%12);
+      $("be").textContent=(y?y+" yr ":"")+mo+" mo";
+      $("note").textContent="You recover "+fmt(costs)+" in closing costs after about "+Math.ceil(m)+" months if you keep the new loan. Monthly P&I falls by "+fmt2(save)+".";
+    } else {
+      $("be").textContent="No savings";
+      $("note").textContent="The new principal-and-interest payment is not lower, so closing costs are not recovered through monthly savings.";
+    }
+  }
+  bind(["bal","cur-rate","rem-years","new-rate","new-years","costs"], ["bal","cur-rate","rem-years","new-rate","new-years","costs"], update, function(){
+    return "Refinance Break-Even (Free Utility Lab)\nCurrent P&I: "+$("cur-pmt").textContent+"\nNew P&I: "+$("new-pmt").textContent+"\nMonthly savings: "+$("save").textContent+"\nBreak-even: "+$("be").textContent;
+  });
+})();
+
+</script>
+<script src="/accessibility-widget.js?v=8ec7e2e" defer></script>
+<script src="/free-utility-lab-tracking.js" defer></script>
+<script src="/free-utility-lab-measurement-bridge.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+<script src="/share-result.js" defer></script>
+</body>
+</html>

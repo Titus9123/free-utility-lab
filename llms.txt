@@ -2,7 +2,7 @@
 > Free browser-based financial, tax, real estate, business, SaaS, AI pricing, moving, budget, and household calculators with no signup, instant CSV/print export, and transparent formulas.
 
 ## High-Intent Financial, Tax, Real Estate & Business Calculators (15 Tools)
-- [Financial & Business Calculators Hub](https://freeutilitylab.com/calculators/): All 15 interactive finance, tax, real estate, freelance, eCommerce, and SaaS calculators.
+- [Financial & Business Calculators Hub](https://freeutilitylab.com/calculators/): All 20 interactive finance, tax, real estate, freelance, eCommerce, and SaaS calculators.
 - [FIRE & Early Retirement Calculator](https://freeutilitylab.com/calculators/fire-retirement/): Calculate FI target (4% rule), Coast FIRE number, savings rate, and real-dollar years to early retirement.
 - [Compound Interest & Investment Growth Calculator](https://freeutilitylab.com/calculators/compound-interest/): Model compound growth with monthly contributions, compounding frequency, Rule of 72, and inflation-adjusted real value.
 - [Credit Card Payoff Calculator (Avalanche vs Snowball)](https://freeutilitylab.com/calculators/credit-card-payoff/): Compare Debt Avalanche vs. Debt Snowball vs. minimum payments across up to 4 cards with exact interest saved.
@@ -12,6 +12,11 @@
 - [Salary to Hourly & Wage Converter](https://freeutilitylab.com/calculators/salary-to-hourly/): Convert annual salary to hourly wage or vice versa, adjusting for PTO, holidays, and overtime.
 - [Freelance Hourly & Day Rate Calculator](https://freeutilitylab.com/calculators/freelance-rate/): Convert target net income, billable utilization, overhead, and tax reserve into exact hourly, daily, and project rates.
 - [Mortgage Payoff & Extra Payment Calculator](https://freeutilitylab.com/calculators/mortgage-payoff/): Calculate monthly P&I, interest saved, months shaved off, and full amortization schedule with extra payments.
+- [Refinance Break-Even Calculator](https://freeutilitylab.com/calculators/refinance-break-even/): See how many months it takes for a lower mortgage rate to recover closing costs, and compare remaining interest.
+- [Home Affordability Calculator](https://freeutilitylab.com/calculators/home-affordability/): Estimate how much house you can afford from income, debts, down payment, rate, taxes and insurance.
+- [Rent vs Buy Calculator](https://freeutilitylab.com/calculators/rent-vs-buy/): Compare the net cost of renting and buying over the years you plan to stay.
+- [Capital Gains Tax Calculator](https://freeutilitylab.com/calculators/capital-gains-tax/): Estimate federal tax on short-term or long-term gains, plus NIIT and an optional state rate.
+- [Life Insurance Needs Calculator](https://freeutilitylab.com/calculators/life-insurance-needs/): Estimate a coverage gap with the DIME method, minus savings and existing coverage.
 - [Rental Property Cap Rate & Cash Flow Calculator](https://freeutilitylab.com/calculators/rental-cap-rate/): Underwrite rental properties with NOI, Cap Rate, Cash-on-Cash Return, DSCR, 1% rule check, and annual P&L export.
 - [Auto Loan & Monthly Car Payment Calculator](https://freeutilitylab.com/calculators/auto-loan/): Calculate monthly car payments with trade-in value, sales tax, fees, extra payments, and amortization schedule.
 - [Profit Margin, Markup & Break-Even Calculator](https://freeutilitylab.com/calculators/profit-margin/): Compute gross margin, markup percentage, net profit after fees, and break-even units/revenue.

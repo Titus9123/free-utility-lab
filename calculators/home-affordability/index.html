@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>(function(){try{var t=localStorage.getItem("ful-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-54GQ1ZT341"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-54GQ1ZT341');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f3f2f2">
+  <title>Home Affordability Calculator — How Much House Can I Afford?</title>
+  <meta name="description" content="Free home affordability calculator using the 28/36 rule. Estimate the home price you can afford from income, debts, down payment, rate, taxes and insurance.">
+  <link rel="canonical" href="https://freeutilitylab.com/calculators/home-affordability/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Utility Lab">
+  <meta property="og:title" content="Home Affordability Calculator — How Much House Can I Afford?">
+  <meta property="og:description" content="Free home affordability calculator using the 28/36 rule. Estimate the home price you can afford from income, debts, down payment, rate, taxes and insurance.">
+  <meta property="og:url" content="https://freeutilitylab.com/calculators/home-affordability/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Home Affordability Calculator — How Much House Can I Afford?">
+  <meta name="twitter:description" content="Free home affordability calculator using the 28/36 rule. Estimate the home price you can afford from income, debts, down payment, rate, taxes and insurance.">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Home Affordability Calculator", "url": "https://freeutilitylab.com/calculators/home-affordability/", "description": "Free home affordability calculator using the 28/36 rule. Estimate the home price you can afford from income, debts, down payment, rate, taxes and insurance.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeutilitylab.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://freeutilitylab.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Home Affordability Calculator", "item": "https://freeutilitylab.com/calculators/home-affordability/"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 28/36 rule?", "acceptedAnswer": {"@type": "Answer", "text": "A common guideline keeps housing costs near 28% of gross monthly income and all debt payments near 36%. Lenders may allow higher ratios depending on credit, reserves and loan type."}}, {"@type": "Question", "name": "Does this include PMI?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your down payment is under 20%, private mortgage insurance can add to the monthly cost and reduce the price you can afford."}}, {"@type": "Question", "name": "Is this a loan approval?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an educational estimate. Underwriting also looks at credit, assets, and verified income."}}]}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6512777701792073" crossorigin="anonymous"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" class="brand">Free Utility Lab</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/calculators/">Calculators</a></li>
+      <li><a href="/finance-tools/">Finance</a></li>
+      <li><a href="/aistackcost/">AIStackCost</a></li>
+      <li><a href="/tools/">All tools</a></li>
+    </ul>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / <span aria-current="page">Home Affordability Calculator</span></nav>
+    <section class="hero" style="padding:20px 0 24px;" aria-labelledby="hero-title">
+      <span class="section-label">Mortgage · free · no signup</span>
+      <h1 id="hero-title">Home Affordability Calculator</h1>
+      <p class="hero-sub">Estimate a comfortable home price from your income, monthly debts, down payment and rate. Uses front-end and back-end debt-to-income limits you can edit.</p>
+    </section>
+    <div class="preset-bar" aria-label="Example scenarios">
+      <button type="button" class="preset-btn" data-preset="90000|400|40000|6.5|30|1.1|1800|0|28|36">$90k income, $400 debts</button><button type="button" class="preset-btn" data-preset="140000|650|80000|6.25|30|1.0|2200|150|28|36">$140k income</button><button type="button" class="preset-btn" data-preset="75000|300|15000|6.75|30|1.2|1500|0|31|43">FHA-style 31/43</button>
+    </div>
+    <div class="calc-grid">
+      <section class="calc-panel" aria-label="Calculator inputs">
+        <h2>Income, Debts &amp; Loan Terms</h2>
+        
+<div class="field-row">
+  <div class="field"><label for="income">Gross Annual Income ($)</label><input id="income" type="number" min="0" step="1000" value="90000"></div>
+  <div class="field"><label for="debts">Other Monthly Debt Payments ($)</label><input id="debts" type="number" min="0" step="50" value="400"></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="down">Down Payment ($)</label><input id="down" type="number" min="0" step="1000" value="40000"></div>
+  <div class="field"><label for="rate">Mortgage Rate (%)</label><input id="rate" type="number" min="0" max="20" step="0.05" value="6.5"></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="years">Loan Term (Years)</label><input id="years" type="number" min="1" max="40" step="1" value="30"></div>
+  <div class="field"><label for="tax">Property Tax (% of price / year)</label><input id="tax" type="number" min="0" max="5" step="0.05" value="1.1"></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="ins">Homeowners Insurance ($ / year)</label><input id="ins" type="number" min="0" step="50" value="1800"></div>
+  <div class="field"><label for="hoa">HOA ($ / month)</label><input id="hoa" type="number" min="0" step="10" value="0"></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="front">Front-End DTI Limit (%)</label><input id="front" type="number" min="10" max="50" step="1" value="28"></div>
+  <div class="field"><label for="back">Back-End DTI Limit (%)</label><input id="back" type="number" min="10" max="60" step="1" value="36"></div>
+</div>
+
+      </section>
+      <section class="calc-panel" aria-live="polite" aria-label="Calculator results">
+        <h2>Affordable Price</h2>
+        <div class="kpi-grid">
+          
+<div class="kpi kpi-accent"><div class="kpi-label">Affordable Home Price</div><div class="kpi-val" id="price">$0</div></div>
+<div class="kpi kpi-accent"><div class="kpi-label">Max Monthly Housing</div><div class="kpi-val" id="housing">$0</div></div>
+<div class="kpi"><div class="kpi-label">Estimated Loan</div><div class="kpi-val" id="loan">$0</div></div>
+<div class="kpi"><div class="kpi-label">Principal &amp; Interest</div><div class="kpi-val" id="pi">$0</div></div>
+<div class="kpi"><div class="kpi-label">Taxes + Insurance + HOA</div><div class="kpi-val" id="tih">$0</div></div>
+<div class="kpi"><div class="kpi-label">Limiting Rule</div><div class="kpi-val" id="limit">—</div></div>
+
+        </div>
+        <p id="note" style="font-size:0.95rem;"></p>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-primary" id="copy">Copy Summary</button>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        </div>
+        <div class="status-msg" id="status" role="status"></div>
+      </section>
+    </div>
+    
+    <section class="prose-section">
+      
+<h2>How the Affordable Price Is Calculated</h2>
+<p>The calculator takes the lower of two limits: housing at the front-end percentage of gross monthly income, and total debts at the back-end percentage after subtracting other monthly debt payments. From that housing budget it subtracts estimated property tax, homeowners insurance and HOA. The remainder is the maximum principal-and-interest payment, which is converted to a loan amount. Adding your down payment gives the home price.</p>
+<p>Property tax is modeled as a percent of the home price, so the price is solved consistently rather than assuming a fixed tax bill. Check your debt ratios with the <a href="/calculators/debt-to-income/">DTI calculator</a>.</p>
+
+    </section>
+    <div class="ful-ad-slot" aria-label="Advertisement"></div>
+    <section class="prose-section" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions</h2><div class="faq-list"><details><summary>What is the 28/36 rule?</summary><p>A common guideline keeps housing costs near 28% of gross monthly income and all debt payments near 36%. Lenders may allow higher ratios depending on credit, reserves and loan type.</p></details><details><summary>Does this include PMI?</summary><p>No. If your down payment is under 20%, private mortgage insurance can add to the monthly cost and reduce the price you can afford.</p></details><details><summary>Is this a loan approval?</summary><p>No. It is an educational estimate. Underwriting also looks at credit, assets, and verified income.</p></details></div></section>
+    <section class="prose-section" aria-labelledby="related-title"><h2 id="related-title">Related Free Calculators</h2><div class="guides-list" style="margin-top:12px;"><a href="/calculators/debt-to-income/">Debt-to-income calculator</a>
+<a href="/calculators/mortgage-payoff/">Mortgage payoff calculator</a>
+<a href="/calculators/refinance-break-even/">Refinance break-even calculator</a>
+<a href="/calculators/rent-vs-buy/">Rent vs buy calculator</a>
+<a href="/calculators/">All financial calculators</a></div></section>
+  </div>
+</main>
+
+</main>
+
+<footer class="site-footer" style="margin-top:48px;">
+  <div class="wrap">
+    <div>
+      <p class="footer-brand">Free Utility Lab</p>
+      <p class="footer-copy">© 2026 Free Utility Lab. Browser-only calculators with no signup. Educational estimates only; not licensed financial, tax, or legal advice.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/calculators/">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+  var fmt=function(n){var s=n<0?"-":"";return s+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");};
+  var fmt2=function(n){var s=n<0?"-":"";return s+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  function pmt(P, annual, years){
+    var n=Math.max(1, Math.round(years*12)), r=(annual/100)/12;
+    if(P<=0) return 0;
+    if(r===0) return P/n;
+    return P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  }
+  function loanFromPmt(pay, annual, years){
+    var n=Math.max(1, Math.round(years*12)), r=(annual/100)/12;
+    if(pay<=0) return 0;
+    if(r===0) return pay*n;
+    return pay*(1-Math.pow(1+r,-n))/r;
+  }
+  function bind(ids, presets, update, summary){
+    ids.forEach(function(id){ var el=$(id); if(!el) return; el.addEventListener("input", update); el.addEventListener("change", update); });
+    document.querySelectorAll("[data-preset]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var v=b.getAttribute("data-preset").split("|");
+        presets.forEach(function(id,i){ if($(id) && v[i]!==undefined) $(id).value=v[i]; });
+        update();
+      });
+    });
+    $("copy").addEventListener("click", function(){
+      var t=summary();
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $("status").textContent="Summary copied to clipboard."; });
+    });
+    update();
+  }
+
+  function update(){
+    var income=Math.max(0,num("income")), debts=Math.max(0,num("debts")), down=Math.max(0,num("down"));
+    var rate=Math.max(0,num("rate")), years=Math.max(1,num("years")), tax=Math.max(0,num("tax"))/100;
+    var ins=Math.max(0,num("ins"))/12, hoa=Math.max(0,num("hoa"));
+    var front=Math.max(1,num("front"))/100, back=Math.max(1,num("back"))/100;
+    var monthly=income/12;
+    var frontCap=monthly*front, backCap=monthly*back-debts;
+    var housing=Math.max(0, Math.min(frontCap, backCap));
+    $("limit").textContent = frontCap<=backCap ? "Front-end" : "Back-end";
+    var piBudget=housing-ins-hoa;
+    var price=0, loan=0, pi=0;
+    if(piBudget>0){
+      var factor=pmt(1, rate, years);
+      // pi = (price-down)*factor; tax monthly = price*tax/12
+      // piBudget = pi + tax monthly = (price-down)*factor + price*tax/12
+      var denom=factor + tax/12;
+      price=(piBudget + down*factor)/denom;
+      if(price<down) price=down;
+      loan=Math.max(0, price-down);
+      pi=pmt(loan, rate, years);
+    }
+    var tih=price*tax/12 + ins + hoa;
+    $("price").textContent=fmt(price);
+    $("housing").textContent=fmt2(housing);
+    $("loan").textContent=fmt(loan);
+    $("pi").textContent=fmt2(pi);
+    $("tih").textContent=fmt2(tih);
+    $("note").textContent=price>0 ? "At these limits, a home near "+fmt(price)+" keeps estimated housing near "+fmt2(housing)+" per month, including taxes, insurance and HOA." : "Income after debts and fixed housing costs is too low to support a mortgage payment under these limits.";
+  }
+  bind(["income","debts","down","rate","years","tax","ins","hoa","front","back"], ["income","debts","down","rate","years","tax","ins","hoa","front","back"], update, function(){
+    return "Home Affordability (Free Utility Lab)\nAffordable price: "+$("price").textContent+"\nMax monthly housing: "+$("housing").textContent+"\nEstimated loan: "+$("loan").textContent+"\nP&I: "+$("pi").textContent;
+  });
+})();
+
+</script>
+<script src="/accessibility-widget.js?v=8ec7e2e" defer></script>
+<script src="/free-utility-lab-tracking.js" defer></script>
+<script src="/free-utility-lab-measurement-bridge.js" defer></script>
+<script src="/theme-toggle.js" defer></script>
+<script src="/share-result.js" defer></script>
+</body>
+</html>
