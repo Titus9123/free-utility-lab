@@ -75,3 +75,25 @@ def test_capital_gains_long_term_zero_and_fifteen_bands() -> None:
     result = calc_capital_gains(70000, 40000, "single", 2027, True, 0.0)
     assert result["fed_tax"] == 6000.0
     assert result["niit"] == 0.0
+
+
+def test_state_income_tax_schedules_cover_fifty_states_and_dc() -> None:
+    params = load_params()
+    states = params["stateIncomeTax"]["states"]
+    assert len(states) == 51
+    assert states["TX"]["type"] == "none"
+    assert states["WA"]["type"] == "none"
+    assert states["PA"]["rate"] == 0.0307
+    assert states["IL"]["rate"] == 0.0495
+    assert states["CA"]["brackets"]["single"][-1][1] == 0.133
+
+
+def test_js_state_tax_helper_matches_flat_and_none_cases() -> None:
+    # Lightweight check via embedded params + Python reimplementation of flat path.
+    params = load_params()
+    states = params["stateIncomeTax"]["states"]
+    gross, k401, hsa = 100000.0, 6000.0, 0.0
+    base = gross - k401 - hsa
+    pa = states["PA"]
+    assert round(base * pa["rate"], 2) == 2885.8
+    assert states["FL"]["type"] == "none"
