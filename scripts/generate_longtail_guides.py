@@ -5,48 +5,34 @@ under /calculators/, update internal links, sitemap.xml, and llms.txt.
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from us_tax import calc_paycheck, default_year, year_params
 
 ROOT = Path(__file__).resolve().parents[1]
 CALC_DIR = ROOT / "calculators"
 SITE_URL = "https://freeutilitylab.com"
-LASTMOD = "2026-12-19"
+LASTMOD = "2026-12-31"
+TAX_YEAR = default_year()
+TAX_PARAMS = year_params(TAX_YEAR)
 GA4_ID = "G-54GQ1ZT341"
 ADSENSE_PUB = "ca-pub-6512777701792073"
 
 # ---------------------------------------------------------------------------
-# 2026 US Federal, FICA, and State Tax Math (consistent with /calculators/paycheck-tax/)
+# Federal/FICA figures come from data/us-tax-params.json.
+# State figures below remain simplified planning estimates.
 # ---------------------------------------------------------------------------
-STD_DED = {"single": 15750.0, "mfj": 31500.0, "hoh": 23625.0}
-FED_BRACKETS = {
-    "single": [
-        (12400.0, 0.10),
-        (50400.0, 0.12),
-        (105700.0, 0.22),
-        (201775.0, 0.24),
-        (256225.0, 0.32),
-        (640600.0, 0.35),
-        (math.inf, 0.37),
-    ],
-    "mfj": [
-        (24800.0, 0.10),
-        (100800.0, 0.12),
-        (211400.0, 0.22),
-        (403550.0, 0.24),
-        (512450.0, 0.32),
-        (768700.0, 0.35),
-        (math.inf, 0.37),
-    ],
-}
-SS_CAP = 184500.0
-SS_RATE = 0.062
-MEDICARE_RATE = 0.0145
-ADDL_MEDICARE_THRESHOLD = {"single": 200000.0, "mfj": 250000.0}
+STD_DED = {k: float(v) for k, v in TAX_PARAMS["standardDeduction"].items()}
+SS_CAP = float(TAX_PARAMS["socialSecurityWageBase"])
 
 CA_STD_DED = 5706.0
 CA_BRACKETS_SINGLE = [
@@ -97,14 +83,15 @@ def calc_us_taxes(
     k401_pct: float = 0.0,
     state_code: str = "NONE",
 ) -> dict[str, Any]:
-    k401 = min(23500.0, gross * k401_pct)
-    std = STD_DED[status]
-    fed_taxable = max(0.0, gross - k401 - std)
-    fed_tax, marginal = calc_progressive(fed_taxable, FED_BRACKETS[status])
-
-    ss = min(gross, SS_CAP) * SS_RATE
-    medicare = gross * MEDICARE_RATE + max(0.0, gross - ADDL_MEDICARE_THRESHOLD[status]) * 0.009
-    fica = ss + medicare
+    federal = calc_paycheck(gross, status, TAX_YEAR, k401_pct=k401_pct)
+    k401 = float(federal["k401"])
+    std = float(federal["std_ded"])
+    fed_taxable = float(federal["fed_taxable"])
+    fed_tax = float(federal["fed_tax"])
+    marginal = int(federal["marginal"])
+    ss = float(federal["ss"])
+    medicare = float(federal["medicare"])
+    fica = float(federal["fica"])
 
     state_tax = 0.0
     state_agi = max(0.0, gross - k401)
@@ -483,20 +470,20 @@ def build_hourly_page(rate: int) -> tuple[str, str, str]:
     </section>
 
     <section class="prose-section" aria-labelledby="tax-title">
-      <h2 id="tax-title">Estimated 2026 US Take-Home Pay on ${rate}/Hour ({usd(annual_40)}/Year)</h2>
-      <p>Using 2026 US federal tax brackets, standard deductions ($15,750 Single; $31,500 Married Filing Jointly), Social Security (6.2%), and Medicare (1.45%) with 0% state income tax, here is what a full-time worker earning ${rate}/hour takes home:</p>
+      <h2 id="tax-title">Estimated {TAX_YEAR} US Take-Home Pay on ${rate}/Hour ({usd(annual_40)}/Year)</h2>
+      <p>Using {TAX_YEAR} US federal tax brackets, standard deductions ({usd(STD_DED['single'])} Single; {usd(STD_DED['mfj'])} Married Filing Jointly), Social Security (6.2% up to the {usd(SS_CAP)} wage base), and Medicare (1.45%) with 0% state income tax, here is what a full-time worker earning ${rate}/hour takes home:</p>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
-            <tr><th>Filing Status (2026 Federal + FICA)</th><th>Federal Tax</th><th>Social Security</th><th>Medicare</th><th>Total Tax</th><th>Eff. Rate</th><th>Net Annual</th><th>Net Monthly</th><th>Net Biweekly</th></tr>
+            <tr><th>Filing Status ({TAX_YEAR} Federal + FICA)</th><th>Federal Tax</th><th>Social Security</th><th>Medicare</th><th>Total Tax</th><th>Eff. Rate</th><th>Net Annual</th><th>Net Monthly</th><th>Net Biweekly</th></tr>
           </thead>
           <tbody>
-            <tr><td>Single (Std. Deduction $15,750)</td><td>{usd(tax_s['fed_tax'])}</td><td>{usd(tax_s['ss'])}</td><td>{usd(tax_s['medicare'])}</td><td>{usd(tax_s['total_tax'])}</td><td>{pct(tax_s['eff_rate'])}</td><td><strong>{usd(tax_s['net_annual'])}</strong></td><td>{usd(tax_s['net_monthly'])}</td><td>{usd(tax_s['net_biweekly'])}</td></tr>
-            <tr><td>Married Filing Jointly ($31,500)</td><td>{usd(tax_m['fed_tax'])}</td><td>{usd(tax_m['ss'])}</td><td>{usd(tax_m['medicare'])}</td><td>{usd(tax_m['total_tax'])}</td><td>{pct(tax_m['eff_rate'])}</td><td><strong>{usd(tax_m['net_annual'])}</strong></td><td>{usd(tax_m['net_monthly'])}</td><td>{usd(tax_m['net_biweekly'])}</td></tr>
+            <tr><td>Single (Std. Deduction {usd(STD_DED['single'])})</td><td>{usd(tax_s['fed_tax'])}</td><td>{usd(tax_s['ss'])}</td><td>{usd(tax_s['medicare'])}</td><td>{usd(tax_s['total_tax'])}</td><td>{pct(tax_s['eff_rate'])}</td><td><strong>{usd(tax_s['net_annual'])}</strong></td><td>{usd(tax_s['net_monthly'])}</td><td>{usd(tax_s['net_biweekly'])}</td></tr>
+            <tr><td>Married Filing Jointly ({usd(STD_DED['mfj'])})</td><td>{usd(tax_m['fed_tax'])}</td><td>{usd(tax_m['ss'])}</td><td>{usd(tax_m['medicare'])}</td><td>{usd(tax_m['total_tax'])}</td><td>{pct(tax_m['eff_rate'])}</td><td><strong>{usd(tax_m['net_annual'])}</strong></td><td>{usd(tax_m['net_monthly'])}</td><td>{usd(tax_m['net_biweekly'])}</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:12px;">Live in a state with income tax (like CA, NY, or IL) or contribute to a 401(k)/HSA? Plug {usd(annual_40)} into our <a href="/calculators/paycheck-tax/">2026 US Take-Home Paycheck Calculator</a> for your exact state and per-paycheck deductions.</p>
+      <p style="margin-top:12px;">Live in a state with income tax (like CA, NY, or IL) or contribute to a 401(k)/HSA? Plug {usd(annual_40)} into our <a href="/calculators/paycheck-tax/">{TAX_YEAR} US Take-Home Paycheck Calculator</a> for your exact state and per-paycheck deductions.</p>
     </section>
 
     <section class="prose-section" aria-labelledby="pto-title">
@@ -531,12 +518,12 @@ def build_hourly_page(rate: int) -> tuple[str, str, str]:
             f"At 40 hours per week for 52 paid weeks (2,080 hours), ${rate} an hour equals {usd(annual_40)} per year before taxes. Working 35 hours per week equals {usd(rate * 35 * 52)} per year, and 30 hours per week equals {usd(rate * 30 * 52)} per year.",
         ),
         (
-            f"How much is ${rate} an hour after taxes in 2026?",
-            f"For a single filer working full-time ({usd(annual_40)}/year) in a 0% state-tax state, estimated 2026 federal income tax ({usd(tax_s['fed_tax'])}) plus FICA ({usd(tax_s['fica'])}) leaves about {usd(tax_s['net_annual'])}/year, or {usd(tax_s['net_monthly'])}/month ({usd(tax_s['net_biweekly'])} biweekly). State taxes will reduce net pay further.",
+            f"How much is ${rate} an hour after taxes in {TAX_YEAR}?",
+            f"For a single filer working full-time ({usd(annual_40)}/year) in a 0% state-tax state, estimated {TAX_YEAR} federal income tax ({usd(tax_s['fed_tax'])}) plus FICA ({usd(tax_s['fica'])}) leaves about {usd(tax_s['net_annual'])}/year, or {usd(tax_s['net_monthly'])}/month ({usd(tax_s['net_biweekly'])} biweekly). State taxes will reduce net pay further.",
         ),
         (
             f"How much is ${rate} an hour biweekly before and after taxes?",
-            f"Gross biweekly pay (80 hours) at ${rate}/hour is {usd(biweekly_40)}. After estimated 2026 federal income tax and FICA (single filer, no state tax), net biweekly take-home pay is roughly {usd(tax_s['net_biweekly'])}.",
+            f"Gross biweekly pay (80 hours) at ${rate}/hour is {usd(biweekly_40)}. After estimated {TAX_YEAR} federal income tax and FICA (single filer, no state tax), net biweekly take-home pay is roughly {usd(tax_s['net_biweekly'])}.",
         ),
         (
             f"What is the overtime rate for ${rate} an hour?",
@@ -551,27 +538,27 @@ def build_hourly_page(rate: int) -> tuple[str, str, str]:
     ]
     related = [
         ("/calculators/salary-to-hourly/", "Salary to Hourly & Overtime Converter"),
-        ("/calculators/paycheck-tax/", "2026 US Take-Home Paycheck Calculator"),
+        ("/calculators/paycheck-tax/", f"{TAX_YEAR} US Take-Home Paycheck Calculator"),
         *siblings,
         ("/calculators/", "All 15 Financial & Business Calculators"),
     ]
 
     html_out = render_page(
         slug=slug,
-        title=f"${rate} an Hour Is How Much a Year? (2026 Gross & After-Tax Breakdown)",
-        meta_desc=f"${rate} an hour equals {usd(annual_40)}/year full-time ({usd(monthly_40)}/mo, {usd(biweekly_40)} biweekly). See exact 2026 US federal & FICA take-home pay, 35h/30h tables, and PTO impact.",
-        eyebrow=f"Hourly wage guide · 2026 US tax math · ${rate}/hr",
+        title=f"${rate} an Hour Is How Much a Year? ({TAX_YEAR} Gross & After-Tax Breakdown)",
+        meta_desc=f"${rate} an hour equals {usd(annual_40)}/year full-time ({usd(monthly_40)}/mo, {usd(biweekly_40)} biweekly). See exact {TAX_YEAR} US federal & FICA take-home pay, 35h/30h tables, and PTO impact.",
+        eyebrow=f"Hourly wage guide · {TAX_YEAR} US tax math · ${rate}/hr",
         h1=f"${rate} an Hour Is How Much a Year?",
-        hero_sub=f"At 40 hours per week for 52 weeks, ${rate} an hour is {usd(annual_40)} per year gross — or roughly {usd(tax_s['net_annual'])}/year ({usd(tax_s['net_monthly'])}/month) after estimated 2026 federal income tax and FICA for a single filer.",
+        hero_sub=f"At 40 hours per week for 52 weeks, ${rate} an hour is {usd(annual_40)} per year gross — or roughly {usd(tax_s['net_annual'])}/year ({usd(tax_s['net_monthly'])}/month) after estimated {TAX_YEAR} federal income tax and FICA for a single filer.",
         parent_name="Salary to Hourly Converter",
         parent_url="/calculators/salary-to-hourly/",
-        secondary_name="2026 US Paycheck Calculator",
+        secondary_name=f"{TAX_YEAR} US Paycheck Calculator",
         secondary_url="/calculators/paycheck-tax/",
         kpis=[
             ("Annual Gross (40h/wk)", usd(annual_40), True),
             ("Monthly Gross", usd(monthly_40), False),
             ("Biweekly Gross (80h)", usd(biweekly_40), False),
-            ("Est. 2026 Net / Year (Single)", usd(tax_s["net_annual"]), True),
+            (f"Est. {TAX_YEAR} Net / Year (Single)", usd(tax_s["net_annual"]), True),
         ],
         body_sections_html=body,
         faqs=faqs,
@@ -621,8 +608,8 @@ def build_salary_tax_page(sal_k: int) -> tuple[str, str, str]:
     hourly_equiv = gross / 2080.0
 
     body = f"""    <section class="prose-section" style="margin-top:16px;padding-top:20px;" aria-labelledby="fed-title">
-      <h2 id="fed-title">2026 Federal Income Tax &amp; FICA Breakdown on ${sal_k:,},000</h2>
-      <p>On a <strong>${sal_k:,},000</strong> annual W-2 salary (equivalent to <strong>{usd(hourly_equiv, 2)}/hour</strong> at 40 hours/week), your 2026 federal tax bill depends on your filing status and standard deduction ($15,750 Single; $31,500 Married Filing Jointly). Social Security (6.2% up to the $184,500 wage base) and Medicare (1.45% on all wages) apply on top of federal income tax.</p>
+      <h2 id="fed-title">{TAX_YEAR} Federal Income Tax &amp; FICA Breakdown on ${sal_k:,},000</h2>
+      <p>On a <strong>${sal_k:,},000</strong> annual W-2 salary (equivalent to <strong>{usd(hourly_equiv, 2)}/hour</strong> at 40 hours/week), your {TAX_YEAR} federal tax bill depends on your filing status and standard deduction ({usd(STD_DED['single'])} Single; {usd(STD_DED['mfj'])} Married Filing Jointly). Social Security (6.2% up to the {usd(SS_CAP)} wage base) and Medicare (1.45% on all wages) apply on top of federal income tax.</p>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
@@ -630,10 +617,10 @@ def build_salary_tax_page(sal_k: int) -> tuple[str, str, str]:
           </thead>
           <tbody>
             <tr><td>Gross Annual Salary</td><td>{usd(gross)}</td><td>{usd(gross)}</td></tr>
-            <tr><td>2026 Standard Deduction</td><td>-{usd(t_s['std_ded'])}</td><td>-{usd(t_m['std_ded'])}</td></tr>
+            <tr><td>{TAX_YEAR} Standard Deduction</td><td>-{usd(t_s['std_ded'])}</td><td>-{usd(t_m['std_ded'])}</td></tr>
             <tr><td>Federal Taxable Income</td><td>{usd(t_s['fed_taxable'])}</td><td>{usd(t_m['fed_taxable'])}</td></tr>
             <tr><td>Federal Income Tax (Marginal Bracket)</td><td>{usd(t_s['fed_tax'])} ({t_s['marginal']}%)</td><td>{usd(t_m['fed_tax'])} ({t_m['marginal']}%)</td></tr>
-            <tr><td>Social Security (6.2% up to $184,500)</td><td>{usd(t_s['ss'])}</td><td>{usd(t_m['ss'])}</td></tr>
+            <tr><td>Social Security (6.2% up to {usd(SS_CAP)})</td><td>{usd(t_s['ss'])}</td><td>{usd(t_m['ss'])}</td></tr>
             <tr><td>Medicare (1.45%)</td><td>{usd(t_s['medicare'])}</td><td>{usd(t_m['medicare'])}</td></tr>
             <tr><td><strong>Total Federal + FICA Taxes</strong></td><td><strong>{usd(t_s['total_tax'])} ({pct(t_s['eff_rate'])})</strong></td><td><strong>{usd(t_m['total_tax'])} ({pct(t_m['eff_rate'])})</strong></td></tr>
             <tr><td><strong>Estimated Net Annual Take-Home</strong></td><td><strong>{usd(t_s['net_annual'])}</strong></td><td><strong>{usd(t_m['net_annual'])}</strong></td></tr>
@@ -646,11 +633,11 @@ def build_salary_tax_page(sal_k: int) -> tuple[str, str, str]:
 
     <section class="prose-section" aria-labelledby="state-title">
       <h2 id="state-title">${sal_k:,},000 After Taxes Across 5 Major US States (Single Filer)</h2>
-      <p>State income taxes can swing your annual take-home pay by <strong>{usd(state_results['TX']['net_annual'] - state_results['CA']['net_annual'])}/year</strong> on a ${sal_k:,},000 salary. Below is how your net paycheck compares across Texas/Florida, Washington, Illinois, New York State, and California in 2026:</p>
+      <p>State income taxes can swing your annual take-home pay by <strong>{usd(state_results['TX']['net_annual'] - state_results['CA']['net_annual'])}/year</strong> on a ${sal_k:,},000 salary. Below is how your net paycheck compares across Texas/Florida, Washington, Illinois, New York State, and California in {TAX_YEAR}. State figures are simplified planning estimates:</p>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead>
-            <tr><th>State (2026 Single Filer)</th><th>Est. State Tax</th><th>Total Tax</th><th>Eff. Total Rate</th><th>Net Annual</th><th>Net Monthly</th><th>Net Biweekly</th></tr>
+            <tr><th>State ({TAX_YEAR} Single Filer)</th><th>Est. State Tax</th><th>Total Tax</th><th>Eff. Total Rate</th><th>Net Annual</th><th>Net Monthly</th><th>Net Biweekly</th></tr>
           </thead>
           <tbody>
             {"".join(state_rows)}
@@ -678,12 +665,12 @@ def build_salary_tax_page(sal_k: int) -> tuple[str, str, str]:
 
     faqs = [
         (
-            f"How much is ${sal_k:,},000 a year after taxes in 2026?",
+            f"How much is ${sal_k:,},000 a year after taxes in {TAX_YEAR}?",
             f"For a single filer with no state income tax (e.g., TX, FL, WA), ${sal_k:,},000 leaves about {usd(t_s['net_annual'])}/year ({usd(t_s['net_monthly'])}/month) after {usd(t_s['fed_tax'])} in federal income tax and {usd(t_s['fica'])} in FICA. In California, estimated net pay is around {usd(state_results['CA']['net_annual'])}/year.",
         ),
         (
-            f"What tax bracket is ${sal_k:,},000 in for 2026?",
-            f"After the $15,750 standard deduction, a single filer earning ${sal_k:,},000 has {usd(t_s['fed_taxable'])} in federal taxable income, placing them in the {t_s['marginal']}% marginal federal bracket. However, their effective federal + FICA tax rate is only {pct(t_s['eff_rate'])}.",
+            f"What tax bracket is ${sal_k:,},000 in for {TAX_YEAR}?",
+            f"After the {usd(STD_DED['single'])} standard deduction, a single filer earning ${sal_k:,},000 has {usd(t_s['fed_taxable'])} in federal taxable income, placing them in the {t_s['marginal']}% marginal federal bracket. However, their effective federal + FICA tax rate is only {pct(t_s['eff_rate'])}.",
         ),
         (
             f"How much is a ${sal_k:,},000 salary biweekly after taxes?",
@@ -696,12 +683,12 @@ def build_salary_tax_page(sal_k: int) -> tuple[str, str, str]:
     ]
 
     siblings = [
-        (f"/calculators/{s}k-a-year-after-taxes/", f"${s}k a Year After Taxes (2026)")
+        (f"/calculators/{s}k-a-year-after-taxes/", f"${s}k a Year After Taxes ({TAX_YEAR})")
         for s in SALARIES_K
         if s != sal_k
     ]
     related = [
-        ("/calculators/paycheck-tax/", "2026 US Take-Home Paycheck Calculator"),
+        ("/calculators/paycheck-tax/", f"{TAX_YEAR} US Take-Home Paycheck Calculator"),
         ("/calculators/fire-retirement/", "FIRE & Early Retirement Calculator"),
         ("/calculators/salary-to-hourly/", "Salary to Hourly Converter"),
         *siblings,
@@ -710,10 +697,10 @@ def build_salary_tax_page(sal_k: int) -> tuple[str, str, str]:
 
     html_out = render_page(
         slug=slug,
-        title=f"${sal_k}k a Year After Taxes (2026) — Federal, FICA & 5-State Breakdown",
-        meta_desc=f"On ${sal_k:,},000 a year in 2026, a single filer takes home ~{usd(t_s['net_annual'])}/yr ({usd(t_s['net_monthly'])}/mo) before state tax. Compare TX/FL, WA, IL, NY, and CA net paychecks.",
-        eyebrow=f"2026 US take-home salary · ${sal_k}k breakdown",
-        h1=f"${sal_k}k a Year After Taxes (2026 Breakdown)",
+        title=f"${sal_k}k a Year After Taxes ({TAX_YEAR}) — Federal, FICA & 5-State Breakdown",
+        meta_desc=f"On ${sal_k:,},000 a year in {TAX_YEAR}, a single filer takes home ~{usd(t_s['net_annual'])}/yr ({usd(t_s['net_monthly'])}/mo) before state tax. Compare TX/FL, WA, IL, NY, and CA net paychecks.",
+        eyebrow=f"{TAX_YEAR} US take-home salary · ${sal_k}k breakdown",
+        h1=f"${sal_k}k a Year After Taxes ({TAX_YEAR} Breakdown)",
         hero_sub=f"A ${sal_k:,},000 salary leaves about {usd(t_s['net_annual'])}/year ({usd(t_s['net_monthly'])}/month, {usd(t_s['net_biweekly'])} biweekly) for a single filer in a 0% state-tax state — an effective federal + FICA tax rate of {pct(t_s['eff_rate'])} ({t_s['marginal']}% marginal bracket).",
         parent_name="US Take-Home Paycheck Calculator",
         parent_url="/calculators/paycheck-tax/",
@@ -1188,17 +1175,28 @@ def upsert_marked_block(filepath: Path, marker_name: str, block_html: str, ancho
     filepath.write_text(new_text, encoding="utf-8")
 
 
-def update_sitemap(new_slugs: list[str]) -> int:
+def update_sitemap(new_slugs: list[str], touch_urls: list[str] | None = None) -> int:
     smap_path = ROOT / "sitemap.xml"
     text = smap_path.read_text(encoding="utf-8")
 
-    entries: dict[str, str] = {}
-    for m in re.finditer(r"<url><loc>([^<]+)</loc><lastmod>[^<]+</lastmod><priority>([^<]+)</priority></url>", text):
-        entries[m.group(1)] = m.group(2)
+    entries: dict[str, tuple[str, str]] = {}
+    for m in re.finditer(
+        r"<url><loc>([^<]+)</loc><lastmod>([^<]+)</lastmod><priority>([^<]+)</priority></url>",
+        text,
+    ):
+        entries[m.group(1)] = (m.group(2), m.group(3))
 
+    touched = set(touch_urls or [])
     for slug in new_slugs:
         url = f"{SITE_URL}/calculators/{slug}/"
-        entries[url] = "0.8"
+        prev = entries.get(url, (LASTMOD, "0.8"))
+        entries[url] = (LASTMOD if (not touch_urls or url in touched or url not in entries) else prev[0], prev[1] if url in entries else "0.8")
+        if touch_urls is None:
+            entries[url] = (LASTMOD, entries[url][1])
+
+    for url in touched:
+        if url in entries:
+            entries[url] = (LASTMOD, entries[url][1])
 
     sorted_urls = sorted(entries.keys(), key=lambda u: ("" if u == f"{SITE_URL}/" else u))
     lines = [
@@ -1206,7 +1204,8 @@ def update_sitemap(new_slugs: list[str]) -> int:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for u in sorted_urls:
-        lines.append(f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod><priority>{entries[u]}</priority></url>")
+        lastmod, priority = entries[u]
+        lines.append(f"  <url><loc>{u}</loc><lastmod>{lastmod}</lastmod><priority>{priority}</priority></url>")
     lines.append("</urlset>\n")
     smap_path.write_text("\n".join(lines), encoding="utf-8")
     return len(sorted_urls)
@@ -1220,7 +1219,7 @@ def update_llms_txt(clusters: dict[str, list[tuple[str, str]]]) -> None:
 
     lines = [
         marker_start,
-        "Pre-computed 2026 US tax, hourly wage, mortgage payoff, and compound growth breakdowns linked to our interactive calculators:",
+        f"Pre-computed {TAX_YEAR} US tax, hourly wage, mortgage payoff, and compound growth breakdowns linked to our interactive calculators:",
     ]
     for cluster_name, items in clusters.items():
         sample_links = ", ".join(f"[{lbl}]({SITE_URL}/calculators/{slug}/)" for slug, lbl in items)
@@ -1242,9 +1241,13 @@ def update_llms_txt(clusters: dict[str, list[tuple[str, str]]]) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tax-only", action="store_true", help="Regenerate only hourly and salary tax guides.")
+    args = parser.parse_args()
+
     clusters: dict[str, list[tuple[str, str]]] = {
         "Hourly-to-Salary Guides": [],
-        "US Salary After Taxes (2026)": [],
+        f"US Salary After Taxes ({TAX_YEAR})": [],
         "Mortgage Payment & Extra Principal": [],
         "Compound Interest & Retirement": [],
     }
@@ -1263,43 +1266,69 @@ def main() -> int:
 
     for s in SALARIES_K:
         slug, label, page_html = build_salary_tax_page(s)
-        write_guide("US Salary After Taxes (2026)", slug, label, page_html)
+        write_guide(f"US Salary After Taxes ({TAX_YEAR})", slug, label, page_html)
 
-    for m in MORTGAGES_K:
-        slug, label, page_html = build_mortgage_page(m)
-        write_guide("Mortgage Payment & Extra Principal", slug, label, page_html)
+    if args.tax_only:
+        # Keep existing non-tax guide labels so hub/llms updates stay complete.
+        for m in MORTGAGES_K:
+            slug = f"{m}k-mortgage-monthly-payment"
+            clusters["Mortgage Payment & Extra Principal"].append(
+                (slug, f"${m}k Mortgage Monthly Payment")
+            )
+        for slug, label in [
+            ("100k-invested-for-20-years", "$100k Invested for 20 Years ($492,680 @ 8%)"),
+            ("500-a-month-invested-for-20-years", "$500 a Month Invested for 20 Years ($294,510 @ 8%)"),
+            ("1000-a-month-invested-for-20-years", "$1,000 a Month Invested for 20 Years ($589,020 @ 8%)"),
+            ("how-much-to-retire-with-5000-a-month", "How Much to Retire with $5,000 a Month? ($1.5M @ 4% Rule)"),
+        ]:
+            clusters["Compound Interest & Retirement"].append((slug, label))
+        # Preserve the current mortgage link labels from the live pages.
+        mortgage_labels = {
+            300: "$300k Mortgage Monthly Payment ($1,896/mo @ 6.5%)",
+            400: "$400k Mortgage Monthly Payment ($2,528/mo @ 6.5%)",
+            500: "$500k Mortgage Monthly Payment ($3,160/mo @ 6.5%)",
+            600: "$600k Mortgage Monthly Payment ($3,792/mo @ 6.5%)",
+        }
+        clusters["Mortgage Payment & Extra Principal"] = [
+            (f"{m}k-mortgage-monthly-payment", mortgage_labels[m]) for m in MORTGAGES_K
+        ]
+    else:
+        for m in MORTGAGES_K:
+            slug, label, page_html = build_mortgage_page(m)
+            write_guide("Mortgage Payment & Extra Principal", slug, label, page_html)
 
-    for cfg in [
-        dict(
-            slug="100k-invested-for-20-years",
-            short_label="$100k Invested for 20 Years",
-            title="$100k Invested for 20 Years — Exact Compound Growth & Real Value",
-            h1="$100k Invested for 20 Years: How Much Will It Grow?",
-            principal=100000.0,
-            monthly=0.0,
-        ),
-        dict(
-            slug="500-a-month-invested-for-20-years",
-            short_label="$500 a Month Invested for 20 Years",
-            title="$500 a Month Invested for 20 Years — Compound Growth & 4% Rule Math",
-            h1="$500 a Month Invested for 20 Years: Exact Growth Breakdown",
-            principal=0.0,
-            monthly=500.0,
-        ),
-        dict(
-            slug="1000-a-month-invested-for-20-years",
-            short_label="$1,000 a Month Invested for 20 Years",
-            title="$1,000 a Month Invested for 20 Years — Exact Compound Growth & Real Value",
-            h1="$1,000 a Month Invested for 20 Years: Exact Growth Breakdown",
-            principal=0.0,
-            monthly=1000.0,
-        ),
-    ]:
-        slug, label, page_html = build_invest_page(**cfg)
+    if not args.tax_only:
+        for cfg in [
+            dict(
+                slug="100k-invested-for-20-years",
+                short_label="$100k Invested for 20 Years",
+                title="$100k Invested for 20 Years — Exact Compound Growth & Real Value",
+                h1="$100k Invested for 20 Years: How Much Will It Grow?",
+                principal=100000.0,
+                monthly=0.0,
+            ),
+            dict(
+                slug="500-a-month-invested-for-20-years",
+                short_label="$500 a Month Invested for 20 Years",
+                title="$500 a Month Invested for 20 Years — Compound Growth & 4% Rule Math",
+                h1="$500 a Month Invested for 20 Years: Exact Growth Breakdown",
+                principal=0.0,
+                monthly=500.0,
+            ),
+            dict(
+                slug="1000-a-month-invested-for-20-years",
+                short_label="$1,000 a Month Invested for 20 Years",
+                title="$1,000 a Month Invested for 20 Years — Exact Compound Growth & Real Value",
+                h1="$1,000 a Month Invested for 20 Years: Exact Growth Breakdown",
+                principal=0.0,
+                monthly=1000.0,
+            ),
+        ]:
+            slug, label, page_html = build_invest_page(**cfg)
+            write_guide("Compound Interest & Retirement", slug, label, page_html)
+
+        slug, label, page_html = build_retire_5k_page()
         write_guide("Compound Interest & Retirement", slug, label, page_html)
-
-    slug, label, page_html = build_retire_5k_page()
-    write_guide("Compound Interest & Retirement", slug, label, page_html)
 
     hub_groups = []
     for cname, items in clusters.items():
@@ -1313,7 +1342,7 @@ def main() -> int:
     hub_section = (
         '<section class="prose-section" aria-labelledby="popular-guides-title">\n'
         '      <h2 id="popular-guides-title">Popular Guides &amp; Salary/Mortgage Breakdowns</h2>\n'
-        '      <p>Jump straight to pre-computed 2026 US tax tables, hourly-to-salary conversions, mortgage amortization comparisons, and 20-year compound growth breakdowns:</p>\n'
+        f'      <p>Jump straight to pre-computed {TAX_YEAR} US tax tables, hourly-to-salary conversions, mortgage amortization comparisons, and 20-year compound growth breakdowns:</p>\n'
         + "\n".join(hub_groups)
         + "\n    </section>"
     )
@@ -1326,7 +1355,7 @@ def main() -> int:
 
     parent_map: dict[str, tuple[str, list[tuple[str, str]]]] = {
         "salary-to-hourly": ("Popular Hourly-to-Salary Guides", clusters["Hourly-to-Salary Guides"]),
-        "paycheck-tax": ("Popular 2026 Salary After-Tax Guides", clusters["US Salary After Taxes (2026)"]),
+        "paycheck-tax": (f"Popular {TAX_YEAR} Salary After-Tax Guides", clusters[f"US Salary After Taxes ({TAX_YEAR})"]),
         "mortgage-payoff": ("Popular Mortgage Payment Breakdowns", clusters["Mortgage Payment & Extra Principal"]),
         "debt-to-income": ("Popular Mortgage Payment Breakdowns", clusters["Mortgage Payment & Extra Principal"]),
         "compound-interest": ("Popular Compound Interest & Retirement Guides", clusters["Compound Interest & Retirement"]),
@@ -1349,7 +1378,18 @@ def main() -> int:
             r'<section class="prose-section" aria-labelledby="related-title">',
         )
 
-    total_urls = update_sitemap(all_slugs)
+    touch = [f"{SITE_URL}/calculators/{slug}/" for slug in all_slugs]
+    if args.tax_only:
+        touch.extend(
+            [
+                f"{SITE_URL}/calculators/",
+                f"{SITE_URL}/calculators/paycheck-tax/",
+                f"{SITE_URL}/calculators/salary-to-hourly/",
+            ]
+        )
+        total_urls = update_sitemap(all_slugs, touch_urls=touch)
+    else:
+        total_urls = update_sitemap(all_slugs)
     update_llms_txt(clusters)
 
     print(f"Generated {len(all_slugs)} long-tail guide pages.")
