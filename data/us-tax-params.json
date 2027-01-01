@@ -1,0 +1,83 @@
+{
+  "defaultYear": 2027,
+  "availableYears": [2027, 2026],
+  "sources": {
+    "irs2026News": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+    "irs2026RevProc": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+    "irs2027News": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+    "irs2027RevProc": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+    "irs401k2026": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+    "irs401k2027": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+    "irsHsa2026": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+    "irsHsa2027": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+    "ssaWageBase": "https://www.ssa.gov/oact/cola/cbb.html",
+    "ssa2027FactSheet": "https://www.ssa.gov/cola/factsheets/2027.html",
+    "irsAdditionalMedicare": "https://www.irs.gov/taxtopics/tc560",
+    "irsNiit": "https://www.irs.gov/individuals/net-investment-income-tax"
+  },
+  "notes": "Federal ordinary brackets, standard deductions, LTCG thresholds, and QBI thresholds come from IRS Rev. Proc. 2025-32 (tax year 2026) and Rev. Proc. 2026-35 (tax year 2027). Social Security wage bases come from SSA. Additional Medicare Tax and NIIT thresholds are statutory and are not inflation-adjusted. 401(k) elective deferral limits come from IRS news releases. HSA limits come from IRS Rev. Proc. 2025-19 and Rev. Proc. 2026-24. State figures on salary guides remain simplified planning estimates.",
+  "fica": {
+    "employeeSocialSecurityRate": 0.062,
+    "employeeMedicareRate": 0.0145,
+    "selfEmploymentSocialSecurityRate": 0.124,
+    "selfEmploymentMedicareRate": 0.029,
+    "additionalMedicareRate": 0.009,
+    "additionalMedicareThreshold": {
+      "single": 200000,
+      "mfj": 250000,
+      "hoh": 200000,
+      "married": 250000
+    },
+    "niitRate": 0.038,
+    "niitThreshold": {
+      "single": 200000,
+      "mfj": 250000,
+      "hoh": 200000,
+      "married": 250000
+    },
+    "seNetEarningsFactor": 0.9235,
+    "seMinimumNet": 400
+  },
+  "years": {
+    "2026": {
+      "standardDeduction": { "single": 16100, "mfj": 32200, "hoh": 24150, "married": 32200 },
+      "ordinaryBrackets": {
+        "single": [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [null, 0.37]],
+        "mfj": [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [null, 0.37]],
+        "married": [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [null, 0.37]],
+        "hoh": [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [null, 0.37]]
+      },
+      "ltcg": {
+        "single": { "zeroMax": 49450, "fifteenMax": 545500 },
+        "mfj": { "zeroMax": 98900, "fifteenMax": 613700 },
+        "married": { "zeroMax": 98900, "fifteenMax": 613700 },
+        "hoh": { "zeroMax": 66200, "fifteenMax": 579600 }
+      },
+      "qbiThreshold": { "single": 201750, "mfj": 403500, "married": 403500, "hoh": 201750 },
+      "socialSecurityWageBase": 184500,
+      "employee401kLimit": 24500,
+      "hsaSelfOnly": 4400,
+      "hsaFamily": 8750
+    },
+    "2027": {
+      "standardDeduction": { "single": 16600, "mfj": 33200, "hoh": 24925, "married": 33200 },
+      "ordinaryBrackets": {
+        "single": [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [null, 0.37]],
+        "mfj": [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [null, 0.37]],
+        "married": [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [null, 0.37]],
+        "hoh": [[18250, 0.10], [69650, 0.12], [109100, 0.22], [208300, 0.24], [264550, 0.32], [661350, 0.35], [null, 0.37]]
+      },
+      "ltcg": {
+        "single": { "zeroMax": 51050, "fifteenMax": 563200 },
+        "mfj": { "zeroMax": 102100, "fifteenMax": 633600 },
+        "married": { "zeroMax": 102100, "fifteenMax": 633600 },
+        "hoh": { "zeroMax": 68350, "fifteenMax": 598400 }
+      },
+      "qbiThreshold": { "single": 208300, "mfj": 416600, "married": 416600, "hoh": 208300 },
+      "socialSecurityWageBase": 192300,
+      "employee401kLimit": 25500,
+      "hsaSelfOnly": 4500,
+      "hsaFamily": 9000
+    }
+  }
+}

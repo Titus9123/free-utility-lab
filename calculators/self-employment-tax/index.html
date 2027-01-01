@@ -15,16 +15,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3f2f2">
-  <title>US Self-Employment & 1099 Quarterly Tax Calculator (2026 Estimates)</title>
+  <title>US Self-Employment & 1099 Quarterly Tax Calculator (2027 Estimates)</title>
   <meta name="description" content="Free US 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal income tax, effective rate, take-home pay and quarterly 1040-ES payments.">
   <link rel="canonical" href="https://freeutilitylab.com/calculators/self-employment-tax/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Free Utility Lab">
-  <meta property="og:title" content="US Self-Employment & 1099 Quarterly Tax Calculator (2026 Estimates)">
+  <meta property="og:title" content="US Self-Employment & 1099 Quarterly Tax Calculator (2027 Estimates)">
   <meta property="og:description" content="Free US 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal income tax, effective rate, take-home pay and quarterly 1040-ES payments.">
   <meta property="og:url" content="https://freeutilitylab.com/calculators/self-employment-tax/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="US Self-Employment & 1099 Quarterly Tax Calculator (2026 Estimates)">
+  <meta name="twitter:title" content="US Self-Employment & 1099 Quarterly Tax Calculator (2027 Estimates)">
   <meta name="twitter:description" content="Free US 1099 self-employment tax calculator. Estimate 15.3% SE tax, federal income tax, effective rate, take-home pay and quarterly 1040-ES payments.">
   <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
   <link rel="stylesheet" href="/style.css">
@@ -82,7 +82,10 @@
           <div class="field"><label for="se-exp">Deductible Business Expenses ($)</label><input id="se-exp" type="number" min="0" step="500" value="15000"></div>
         </div>
         <div class="field-row">
+          <div class="field"><label for="se-year">Tax Year</label><select id="se-year"><option value="2027" selected>2027 (current year)</option><option value="2026">2026 (returns filed in 2027)</option></select></div>
           <div class="field"><label for="se-status">Filing Status</label><select id="se-status"><option value="single" selected>Single</option><option value="married">Married Filing Jointly</option><option value="hoh">Head of Household</option></select></div>
+        </div>
+        <div class="field-row">
           <div class="field"><label for="se-state">Estimated State Income Tax (%)</label><input id="se-state" type="number" min="0" max="15" step="0.5" value="5"><span class="field-hint">0% for TX, FL, WA, NV, WY, TN, SD, AK, NH</span></div>
         </div>
         <div class="field"><label for="se-qbi">Apply 20% QBI Deduction (Section 199A)?</label><select id="se-qbi"><option value="yes" selected>Yes — standard eligible pass-through estimate</option><option value="no">No — conservative estimate without QBI</option></select></div>
@@ -115,8 +118,8 @@
       <h2>How US Self-Employment Tax Is Calculated</h2>
       <ul>
         <li><strong>92.35% Taxable SE Base:</strong> IRS Schedule SE applies self-employment tax to 92.35% of net Schedule C profit.</li>
-        <li><strong>15.3% SE Tax:</strong> 12.4% Social Security (up to the $176,100 wage cap) + 2.9% Medicare (+0.9% Additional Medicare Tax above $200k single / $250k married).</li>
-        <li><strong>50% SE Deduction + Standard Deduction:</strong> Half of SE tax reduces AGI before applying the standard deduction ($15,000 Single / $30,000 Married Joint / $22,500 HOH) and progressive federal brackets.</li>
+        <li><strong>15.3% SE Tax:</strong> 12.4% Social Security (up to the selected year's wage cap: $192,300 in 2027, $184,500 in 2026) + 2.9% Medicare (+0.9% Additional Medicare Tax above $200k single / $250k married).</li>
+        <li><strong>50% SE Deduction + Standard Deduction:</strong> Half of SE tax reduces AGI before applying the standard deduction ($16,600 Single / $33,200 Married Joint / $24,925 HOH in 2027; $16,100 / $32,200 / $24,150 in 2026) and progressive federal brackets.</li>
       </ul>
       <p><em>Educational estimate only; confirm final filings with a CPA or IRS Form 1040-ES.</em></p>
     </section>
@@ -124,7 +127,7 @@
     <section class="prose-section" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions</h2><div class="faq-list"><details><summary>How much of each 1099 invoice should I set aside for taxes?</summary><p>Most US freelancers earning $50k–$150k net set aside 25% to 30% of net profit into a separate tax savings account.</p></details>
 <details><summary>When are IRS quarterly estimated taxes due?</summary><p>Standard 1040-ES due dates are April 15, June 15, September 15, and January 15 of the following year.</p></details>
 <details><summary>Do business expenses reduce both SE tax and income tax?</summary><p>Yes. Deductible Schedule C expenses lower your net profit, reducing both 15.3% SE tax and your marginal federal/state income tax.</p></details></div></section>
-    <section class="prose-section" aria-labelledby="related-title"><h2 id="related-title">Related Free Calculators</h2><div class="guides-list" style="margin-top:12px;"><a href="/calculators/paycheck-tax/">US Take-Home Paycheck Calculator (2026)</a>
+    <section class="prose-section" aria-labelledby="related-title"><h2 id="related-title">Related Free Calculators</h2><div class="guides-list" style="margin-top:12px;"><a href="/calculators/paycheck-tax/">US Take-Home Paycheck Calculator (2027)</a>
 <a href="/calculators/freelance-rate/">Freelance Hourly & Day Rate Calculator</a>
 <a href="/calculators/invoice-generator/">Free Instant Invoice Generator</a>
 <a href="/calculators/salary-to-hourly/">Salary to Hourly & Wage Converter</a>
@@ -149,32 +152,22 @@
   </div>
 </footer>
 
+<script src="/shared/scripts/us-tax.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
   var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US");};
-  var BRACKETS={
-    single:[[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]],
-    married:[[23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[Infinity,0.37]],
-    hoh:[[17000,0.10],[64850,0.12],[103350,0.22],[197300,0.24],[250500,0.32],[626350,0.35],[Infinity,0.37]]
-  };
-  var STD={single:15000,married:30000,hoh:22500}, AM={single:200000,married:250000,hoh:200000}, SSCAP=176100;
-  function calcFed(tx,st){var tax=0,p=0;BRACKETS[st].forEach(function(b){if(tx>p){tax+=(Math.min(tx,b[0])-p)*b[1];p=b[0];}});return tax;}
   var lastQ=[];
   function update(){
+    var year=parseInt($("se-year").value,10)||2027;
     var gross=Math.max(0,parseFloat($("se-gross").value)||0);
     var exp=Math.max(0,parseFloat($("se-exp").value)||0);
     var st=$("se-status").value;
     var sp=(Math.max(0,parseFloat($("se-state").value)||0))/100;
     var qbi=$("se-qbi").value==="yes";
-    var net=Math.max(0,gross-exp), seBase=net*0.9235;
-    var ss=Math.min(seBase,SSCAP)*0.124, med=seBase*0.029+Math.max(0,seBase-AM[st])*0.009;
-    var seTax=net>=400?(ss+med):0;
-    var agi=Math.max(0,net-seTax*0.5), aStd=Math.max(0,agi-STD[st]);
-    var qbiD=qbi?Math.min(net*0.20,aStd*0.20):0;
-    var fed=calcFed(Math.max(0,aStd-qbiD),st);
-    var state=Math.max(0,agi-STD[st]*0.5)*sp;
-    var totFed=seTax+fed, tot=totFed+state, eff=net>0?(tot/net)*100:0;
+    var result=window.FULTax.selfEmployment({year:year,gross:gross,expenses:exp,status:st,stateRate:sp,applyQbi:qbi});
+    var net=result.net, seTax=result.seTax, fed=result.fedTax, state=result.stateTax;
+    var totFed=seTax+fed, tot=result.totalTax, eff=net>0?(tot/net)*100:0;
     $("se-qtr").textContent=fmt(tot/4);
     $("se-total").textContent=fmt(tot);
     $("se-setax").textContent=fmt(seTax);
@@ -188,7 +181,7 @@
       return "<tr><td>"+r.q+"</td><td>"+r.per+"</td><td>"+r.due+"</td><td>"+fmt(r.fed)+"</td><td>"+fmt(r.state)+"</td><td><strong>"+fmt(r.tot)+"</strong></td></tr>";
     }).join("");
   }
-  ["se-gross","se-exp","se-status","se-state","se-qbi"].forEach(function(id){$(id).addEventListener("input",update);});
+  ["se-gross","se-exp","se-year","se-status","se-state","se-qbi"].forEach(function(id){$(id).addEventListener("input",update);$(id).addEventListener("change",update);});
   document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
     var v=b.getAttribute("data-preset").split(",");
     $("se-gross").value=v[0];$("se-exp").value=v[1];$("se-status").value=v[2];$("se-state").value=v[3];update();
