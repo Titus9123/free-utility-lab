@@ -48,6 +48,83 @@ JS_TEMPLATE = """/* Generated from data/us-tax-params.json. Do not edit by hand.
     return { tax: tax, marg: taxable > 0 ? marg : 0 };
   }
 
+  function progressiveFromRows(taxable, rows) {
+    var prev = 0, tax = 0, marg = 0;
+    taxable = Math.max(0, taxable);
+    for (var i = 0; i < rows.length; i++) {
+      var top = rows[i][0] == null ? Infinity : rows[i][0];
+      var rate = rows[i][1];
+      if (taxable > prev) {
+        tax += (Math.min(taxable, top) - prev) * rate;
+        marg = Math.round(rate * 1000) / 10;
+        prev = top;
+      } else break;
+    }
+    return { tax: tax, marg: taxable > 0 ? marg : 0 };
+  }
+
+  function stateLookup(code) {
+    if (!PARAMS.stateIncomeTax || !PARAMS.stateIncomeTax.states) return null;
+    return PARAMS.stateIncomeTax.states[String(code || "").toUpperCase()] || null;
+  }
+
+  function amountForStatus(map, status) {
+    if (!map) return 0;
+    if (map[status] != null) return Number(map[status]) || 0;
+    if (status === "hoh" && map.single != null) return Number(map.single) || 0;
+    return Number(map.single) || 0;
+  }
+
+  function computeStateTax(opts) {
+    opts = opts || {};
+    var status = normalizeStatus(opts.status);
+    var gross = Math.max(0, Number(opts.gross) || 0);
+    var k401 = Math.max(0, Number(opts.k401) || 0);
+    var hsa = Math.max(0, Number(opts.hsa) || 0);
+    var base = Math.max(0, gross - k401 - hsa);
+    if (opts.stateRate != null && opts.stateRate !== "" && !isNaN(Number(opts.stateRate))) {
+      return {
+        stateTax: base * Math.max(0, Number(opts.stateRate)),
+        mode: "manual",
+        stateCode: String(opts.stateCode || "CUSTOM").toUpperCase(),
+        taxable: base,
+        effectiveRate: base > 0 ? (Math.max(0, Number(opts.stateRate)) * 100) : 0
+      };
+    }
+    var code = String(opts.stateCode || "NONE").toUpperCase();
+    if (!code || code === "NONE" || code === "CUSTOM") {
+      return { stateTax: 0, mode: "none", stateCode: code || "NONE", taxable: 0, effectiveRate: 0 };
+    }
+    var st = stateLookup(code);
+    if (!st || st.type === "none") {
+      return { stateTax: 0, mode: "none", stateCode: code, taxable: 0, effectiveRate: 0, name: st && st.name };
+    }
+    var taxable = base;
+    taxable = Math.max(0, taxable - amountForStatus(st.stdDed, status));
+    taxable = Math.max(0, taxable - amountForStatus(st.exemption, status));
+    var threshold = amountForStatus(st.threshold, status);
+    if (threshold > 0) taxable = Math.max(0, taxable - threshold);
+    var stateTax = 0, marg = 0;
+    if (st.type === "flat") {
+      stateTax = taxable * Math.max(0, Number(st.rate) || 0);
+      marg = Math.round((Number(st.rate) || 0) * 1000) / 10;
+    } else if (st.type === "progressive") {
+      var rows = (st.brackets && (st.brackets[status] || st.brackets.single)) || [];
+      var calc = progressiveFromRows(taxable, rows);
+      stateTax = calc.tax;
+      marg = calc.marg;
+    }
+    return {
+      stateTax: stateTax,
+      mode: st.type,
+      stateCode: code,
+      name: st.name,
+      taxable: taxable,
+      marginal: marg,
+      effectiveRate: base > 0 ? (stateTax / base) * 100 : 0
+    };
+  }
+
   function paycheck(opts) {
     opts = opts || {};
     var year = opts.year || PARAMS.defaultYear;
@@ -63,13 +140,17 @@ JS_TEMPLATE = """/* Generated from data/us-tax-params.json. Do not edit by hand.
     var ss = Math.min(ficaWages, p.socialSecurityWageBase) * PARAMS.fica.employeeSocialSecurityRate;
     var medThresh = PARAMS.fica.additionalMedicareThreshold[status];
     var medicare = ficaWages * PARAMS.fica.employeeMedicareRate + Math.max(0, ficaWages - medThresh) * PARAMS.fica.additionalMedicareRate;
-    var stateTax = Math.max(0, gross - k401 - hsa) * Math.max(0, Number(opts.stateRate) || 0);
+    var state = computeStateTax({
+      gross: gross, k401: k401, hsa: hsa, status: status,
+      stateCode: opts.stateCode, stateRate: opts.stateRate
+    });
+    var stateTax = state.stateTax;
     var totalTax = fed.tax + ss + medicare + stateTax;
     var net = Math.max(0, gross - k401 - hsa - totalTax - Math.max(0, Number(opts.postTax) || 0));
     return {
       year: Number(year), status: status, gross: gross, k401: k401, hsa: hsa, stdDed: std,
       fedTaxable: fedTaxable, fedTax: fed.tax, marginal: fed.marg, ss: ss, medicare: medicare,
-      stateTax: stateTax, totalTax: totalTax, netAnnual: net, ssCap: p.socialSecurityWageBase,
+      stateTax: stateTax, state: state, totalTax: totalTax, netAnnual: net, ssCap: p.socialSecurityWageBase,
       k401Limit: p.employee401kLimit, hsaSelfOnly: p.hsaSelfOnly, hsaFamily: p.hsaFamily
     };
   }
@@ -133,6 +214,8 @@ JS_TEMPLATE = """/* Generated from data/us-tax-params.json. Do not edit by hand.
     defaultYear: PARAMS.defaultYear,
     yearParams: yearParams,
     ordinaryTax: ordinaryTax,
+    computeStateTax: computeStateTax,
+    stateLookup: stateLookup,
     paycheck: paycheck,
     selfEmployment: selfEmployment,
     capitalGains: capitalGains

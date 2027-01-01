@@ -15,17 +15,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f3f2f2">
-  <title>US Take-Home Paycheck Calculator (2027)</title>
-  <meta name="description" content="Free 2027 US paycheck calculator. Estimate take-home pay per paycheck and per year after federal tax, Social Security, Medicare, 401(k)/HSA and state tax.">
+  <title>US Paycheck Calculator 2027 — Take-Home by State</title>
+  <meta name="description" content="Estimate 2027 US take-home pay after federal tax, FICA, 401(k)/HSA, and published state income tax for all 50 states + DC. Keep a manual % override.">
   <link rel="canonical" href="https://freeutilitylab.com/calculators/paycheck-tax/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Free Utility Lab">
-  <meta property="og:title" content="US Take-Home Paycheck Calculator (2027)">
-  <meta property="og:description" content="Free 2027 US paycheck calculator. Estimate take-home pay per paycheck and per year after federal tax, Social Security, Medicare, 401(k)/HSA and state tax.">
+  <meta property="og:title" content="US Paycheck Calculator 2027 — Take-Home by State">
+  <meta property="og:description" content="Estimate 2027 US take-home pay after federal tax, FICA, 401(k)/HSA, and published state income tax for all 50 states + DC. Keep a manual % override.">
   <meta property="og:url" content="https://freeutilitylab.com/calculators/paycheck-tax/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="US Take-Home Paycheck Calculator (2027)">
-  <meta name="twitter:description" content="Free 2027 US paycheck calculator. Estimate take-home pay per paycheck and per year after federal tax, Social Security, Medicare, 401(k)/HSA and state tax.">
+  <meta name="twitter:title" content="US Paycheck Calculator 2027 — Take-Home by State">
+  <meta name="twitter:description" content="Estimate 2027 US take-home pay after federal tax, FICA, 401(k)/HSA, and published state income tax for all 50 states + DC. Keep a manual % override.">
   <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png">
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">
@@ -72,10 +72,10 @@
     </section>
 
     <div class="preset-bar" aria-label="Example paycheck scenarios">
-      <button type="button" class="preset-btn" data-preset="85000,single,26,6,1500,5,0">Single $85k (Biweekly, 5% state)</button>
-      <button type="button" class="preset-btn" data-preset="165000,mfj,24,10,4000,5.5,0">Married $165k (Semimonthly)</button>
-      <button type="button" class="preset-btn" data-preset="120000,single,26,15,4300,0,0">Single $120k (No State Tax, TX/FL)</button>
-      <button type="button" class="preset-btn" data-preset="65000,hoh,26,5,1000,4.5,0">Head of Household $65k</button>
+      <button type="button" class="preset-btn" data-preset="85000,single,26,6,1500,CA,,0">Single $85k · California</button>
+      <button type="button" class="preset-btn" data-preset="165000,mfj,24,10,4000,NY,,0">Married $165k · New York</button>
+      <button type="button" class="preset-btn" data-preset="120000,single,26,15,4300,TX,,0">Single $120k · Texas (0% state)</button>
+      <button type="button" class="preset-btn" data-preset="65000,hoh,26,5,1000,IL,,0">Head of Household $65k · Illinois</button>
     </div>
     <div class="calc-grid">
       <section class="calc-panel" aria-label="Paycheck inputs">
@@ -95,7 +95,11 @@
           </div>
         </div>
         <div class="field-row">
-          <div class="field"><label for="pt-state">Effective State/Local Tax (%)</label><input id="pt-state" type="number" min="0" max="15" step="0.25" value="5"><span class="field-hint">0% for TX, FL, WA, NV, TN, WY, SD, AK</span></div>
+          <div class="field"><label for="pt-state-code">State (published 2026 schedules)</label>
+            <select id="pt-state-code"></select>
+            <span class="field-hint" id="pt-state-hint">Uses Tax Foundation 2026 brackets/flat rates. Local taxes excluded.</span>
+          </div>
+          <div class="field"><label for="pt-state">Manual state/local override (%)</label><input id="pt-state" type="number" min="0" max="15" step="0.25" value="" placeholder="Leave blank to use state"><span class="field-hint">Optional. Fills in local tax or a custom effective rate; overrides the state schedule when set.</span></div>
         </div>
         <div class="field-row">
           <div class="field"><label for="pt-401k">Pre-Tax 401(k) Contribution (%)</label><input id="pt-401k" type="number" min="0" max="50" step="1" value="6"><span class="field-hint" id="pt-401k-hint">Capped at $25,500/yr for 2027</span></div>
@@ -148,7 +152,8 @@
 <details><summary>How much tax is taken out of an $85,000 paycheck?</summary><p>For a Single filer earning $85,000 with 6% 401(k), $1,500 HSA, and a 5% effective state tax, total taxes (federal income + Social Security + Medicare + state) are roughly $19,000–$20,000/year, leaving around $2,250–$2,350 net per biweekly paycheck.</p></details>
 <details><summary>Does a traditional 401(k) reduce FICA taxes?</summary><p>No. Traditional 401(k) contributions reduce your federal and most state taxable income, but Social Security (6.2%) and Medicare (1.45%) are still calculated on your wages before 401(k) deferrals. Pre-tax HSA and Section 125 health premiums generally reduce both income tax and FICA.</p></details>
 <details><summary>What is the difference between marginal and effective tax rate?</summary><p>Your marginal tax rate is the federal bracket applied to your last dollar of taxable income (for example, 22%). Your effective tax rate is your total tax divided by total gross income, which is always lower because earlier dollars are taxed at 0%, 10%, and 12%.</p></details>
-<details><summary>Which US states have no state income tax?</summary><p>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington (no wage income tax), and Wyoming have 0% state tax on regular W-2 wages. Set the state tax input to 0% if you live and work in one of these states.</p></details>
+<details><summary>Which US states have no state income tax?</summary><p>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington (no wage income tax), and Wyoming have 0% state tax on regular W-2 wages. Choose any of those states in the dropdown, or leave the manual override blank.</p></details>
+<details><summary>How does the state dropdown work?</summary><p>It applies published 2026 Tax Foundation flat rates or brackets for all 50 states and D.C. Local city/county income taxes are excluded. Enter a manual % only when you want to override the schedule (for local tax or a custom planning rate).</p></details>
       </div>
     </section>
 
@@ -203,18 +208,39 @@
   var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US");};
   var fmt2=function(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
   var lastRows=[];
+  function fillStates(){
+    var sel=$("pt-state-code");
+    var states=(window.FULTax.params.stateIncomeTax||{}).states||{};
+    var codes=Object.keys(states).sort(function(a,b){
+      return (states[a].name||a).localeCompare(states[b].name||b);
+    });
+    sel.innerHTML='<option value="NONE">No state / not listed</option>'+codes.map(function(code){
+      var st=states[code];
+      var tag=st.type==="none"?" · no wage tax":(st.type==="flat"?" · flat "+((st.rate||0)*100).toFixed(2).replace(/\.?0+$/,"")+"%":" · brackets");
+      return '<option value="'+code+'">'+st.name+" ("+code+")"+tag+"</option>";
+    }).join("");
+    sel.value="CA";
+  }
   function update(){
     var year=parseInt($("pt-year").value,10)||2027;
     var gross=Math.max(0,parseFloat($("pt-gross").value)||0);
     var status=$("pt-status").value;
     var freq=Math.max(1,parseInt($("pt-freq").value,10)||26);
-    var stateRate=Math.max(0,parseFloat($("pt-state").value)||0)/100;
+    var overrideRaw=$("pt-state").value;
+    var stateRate=(overrideRaw===""||overrideRaw==null)?null:(Math.max(0,parseFloat(overrideRaw)||0)/100);
+    var stateCode=$("pt-state-code").value||"NONE";
     var k401Pct=Math.max(0,parseFloat($("pt-401k").value)||0)/100;
     var hsa=Math.max(0,parseFloat($("pt-hsa").value)||0);
     var post=Math.max(0,parseFloat($("pt-post").value)||0);
-    var result=window.FULTax.paycheck({year:year,gross:gross,status:status,k401Pct:k401Pct,hsa:hsa,stateRate:stateRate,postTax:post});
+    var result=window.FULTax.paycheck({year:year,gross:gross,status:status,k401Pct:k401Pct,hsa:hsa,stateCode:stateCode,stateRate:stateRate,postTax:post});
     $("pt-401k-hint").textContent="Capped at "+fmt(result.k401Limit)+"/yr for "+year;
     $("pt-hsa-hint").textContent=year+" HSA limits: "+fmt(result.hsaSelfOnly)+" self-only / "+fmt(result.hsaFamily)+" family";
+    var st=result.state||{};
+    var hint="";
+    if(st.mode==="manual"){hint="Using manual override "+(parseFloat(overrideRaw)||0)+"% on wages after pre-tax deductions.";}
+    else if(st.mode==="none"){hint=(st.name||"Selected state")+" has no wage income tax in this estimate (local taxes excluded).";}
+    else {hint=(st.name||stateCode)+" estimate: "+(st.mode)+" schedule, effective ~"+(st.effectiveRate||0).toFixed(1)+"% of wages after pre-tax deductions. Local taxes excluded.";}
+    $("pt-state-hint").textContent=hint;
     var netYr=result.netAnnual;
     var netCheck=netYr/freq;
     var effRate=gross>0?(result.totalTax/gross)*100:0;
@@ -224,7 +250,7 @@
     $("pt-eff-rate").textContent=effRate.toFixed(1)+"%";
     $("pt-marg").textContent=result.marginal+"%";
     $("pt-tot-tax").textContent=fmt(result.totalTax);
-    $("pt-note").textContent="Using "+year+" rules: after a "+fmt(result.stdDed)+" standard deduction and "+fmt(result.k401+result.hsa)+" in pre-tax deductions, your estimated federal taxable income is "+fmt(result.fedTaxable)+".";
+    $("pt-note").textContent="Using "+year+" federal rules and 2026 state schedules: after a "+fmt(result.stdDed)+" federal standard deduction and "+fmt(result.k401+result.hsa)+" in pre-tax deductions, estimated federal taxable income is "+fmt(result.fedTaxable)+". State tax shown: "+fmt(result.stateTax)+".";
     var items=[
       ["Gross Pay",gross],
       ["Pre-Tax 401(k)",-result.k401],
@@ -232,7 +258,7 @@
       ["Federal Income Tax",-result.fedTax],
       ["Social Security (6.2%)",-result.ss],
       ["Medicare (1.45%+)",-result.medicare],
-      ["State & Local Tax",-result.stateTax],
+      ["State Income Tax",-result.stateTax],
       ["Post-Tax Deductions",-post],
       ["Net Take-Home Pay",netYr]
     ];
@@ -245,17 +271,18 @@
       return "<tr"+bold+"><td>"+r.name+"</td><td>"+fmt2(r.chk)+"</td><td>"+fmt2(r.mo)+"</td><td>"+fmt2(r.yr)+"</td><td>"+r.pct.toFixed(1)+"%</td></tr>";
     }).join("");
   }
-  ["pt-gross","pt-year","pt-status","pt-freq","pt-state","pt-401k","pt-hsa","pt-post"].forEach(function(id){
+  fillStates();
+  ["pt-gross","pt-year","pt-status","pt-freq","pt-state","pt-state-code","pt-401k","pt-hsa","pt-post"].forEach(function(id){
     $(id).addEventListener("input",update);$(id).addEventListener("change",update);
   });
   document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
     var v=b.getAttribute("data-preset").split(",");
     $("pt-gross").value=v[0];$("pt-status").value=v[1];$("pt-freq").value=v[2];$("pt-401k").value=v[3];
-    $("pt-hsa").value=v[4];$("pt-state").value=v[5];$("pt-post").value=v[6];
+    $("pt-hsa").value=v[4];$("pt-state-code").value=v[5]||"NONE";$("pt-state").value=v[6]||"";$("pt-post").value=v[7]||0;
     update();
   });});
   $("pt-copy").addEventListener("click",function(){
-    var t="US Take-Home Paycheck Summary (Free Utility Lab)\nNet Per Paycheck: "+$("pt-net-check").textContent+"\nAnnual Net: "+$("pt-net-yr").textContent+"\nMonthly Net: "+$("pt-net-mo").textContent+"\nEffective Tax Rate: "+$("pt-eff-rate").textContent+" (Marginal Fed: "+$("pt-marg").textContent+")";
+    var t="US Take-Home Paycheck Summary (Free Utility Lab)\nState: "+$("pt-state-code").value+"\nNet Per Paycheck: "+$("pt-net-check").textContent+"\nAnnual Net: "+$("pt-net-yr").textContent+"\nMonthly Net: "+$("pt-net-mo").textContent+"\nEffective Tax Rate: "+$("pt-eff-rate").textContent+" (Marginal Fed: "+$("pt-marg").textContent+")";
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("pt-msg").textContent="Summary copied to clipboard.";});
   });
   $("pt-csv").addEventListener("click",function(){
